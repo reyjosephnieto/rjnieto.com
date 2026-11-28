@@ -49,7 +49,7 @@
       destinationPath = "/teaching/changelog/";
     } else if (logisticsSections.has(fragment)) {
       destinationPath = "/teaching/logistics/";
-    } else if (isLanding) {
+    } else if (isLanding && !hasAlias) {
       return;
     }
 
