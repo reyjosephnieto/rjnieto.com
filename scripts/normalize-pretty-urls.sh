@@ -9,6 +9,7 @@ LANG=C
 export LC_ALL LANG
 
 site_dir="${QUARTO_PROJECT_OUTPUT_DIR:-_site}"
+script_dir=$(dirname "$0")
 
 if [ ! -d "$site_dir" ]; then
   exit 0
@@ -20,8 +21,8 @@ fi
 # also makes Quarto's generated navigation controls correct without requiring
 # JavaScript to repair their semantics after load.
 find "$site_dir" -type f -name '*.html' -exec \
-  perl -0pi -e '
-    s{index\.html(?=(?:[?#][^\"]*)?\")}{}g;
+  perl -I"$script_dir" -MPrettyURLs=pretty_html -0pi -e '
+    $_ = pretty_html($_);
 
     my $helpers = qq{<span id="page-top" class="page-top-anchor" aria-hidden="true"></span>\n<a class="skip-link" href="#quarto-document-content">Skip to main content</a>};
     if (s{<span id="page-top" class="page-top-anchor" aria-hidden="true"></span>\s*<a class="skip-link" href="#quarto-document-content">Skip to main content</a>\s*}{}s) {
@@ -34,7 +35,7 @@ find "$site_dir" -type f -name '*.html' -exec \
   ' {} +
 
 if [ -f "$site_dir/search.json" ]; then
-  perl -MJSON::PP -0pi -e '
+  perl -I"$script_dir" -MPrettyURLs=pretty_url -MJSON::PP -0pi -e '
     my $json = JSON::PP->new->utf8;
     my $records = $json->decode($_);
     die "search.json must contain a JSON array\n" unless ref($records) eq "ARRAY";
@@ -53,8 +54,7 @@ if [ -f "$site_dir/search.json" ]; then
       if (ref($record) eq "HASH" && defined($record->{href})) {
         # objectID is the stable MiniSearch record key. Quarto emits it with
         # index.html, so leave it untouched and clean only the navigable URL.
-        $record->{href} =~ s{(^|/)index\.html(?=([?#]|$))}
-                            {length($1) ? $1 : "/"}ge;
+        $record->{href} = pretty_url($record->{href}, "/");
 
         # Deleted course sources can leave records in an incremental index.
         # Exclude their retired page roots, preserving direct asset URLs.
@@ -88,8 +88,8 @@ if [ -f "$site_dir/search.json" ]; then
 fi
 
 if [ -f "$site_dir/sitemap.xml" ]; then
-  perl -0pi -e '
-    s{/index\.html</loc>}{/</loc>}g;
+  perl -I"$script_dir" -MPrettyURLs=pretty_url -0pi -e '
+    s{<loc>([^<]+)</loc>}{"<loc>" . pretty_url($1, "/") . "</loc>"}ge;
     my %seen;
     my $retired_course_url = qr{
       \Ahttps://rjnieto\.com/(?:teaching/bulsu/(?:discrete-math|

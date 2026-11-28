@@ -14,21 +14,11 @@ toc: true
 body-classes: discrete-course-page
 ---
 
-![](/assets/images/discrete-math-feature.png){fig-alt="Blue, teal and gold mathematical sculptures combining logical paths, sets, graphs, induction steps, modular rings, counting patterns and recursive trees" width=1672 height=941 style="width:100%; height:auto;"}
+![](/assets/images/discrete-math-feature-960.webp){.nolightbox fig-alt="Blue, teal and gold mathematical sculptures combining logical paths, sets, graphs, induction steps, modular rings, counting patterns and recursive trees" srcset="/assets/images/discrete-math-feature-640.webp 640w, /assets/images/discrete-math-feature-960.webp 960w, /assets/images/discrete-math-feature-1672.webp 1672w" sizes="(max-width: 991px) calc(100vw - 2rem), 800px" width=1672 height=941 style="width:100%; height:auto;"}
 
 ::: {#announcements .callout-important title="Announcements"}
 
-- **We will not meet on 21 November 2026**, to allow time for students
-  registering late to complete their enrolment.
-- **Before our first meeting on 28 November 2026, read
-  the [Introduction](bulsu/discrete-math/lecture-notes/chapter_00.pdf),
-  [Chapter 1](bulsu/discrete-math/lecture-notes/chapter_01.pdf) and
-  [Chapter 2](bulsu/discrete-math/lecture-notes/chapter_02.pdf) carefully.**
-- Chapters 1 and 2 revisit mathematical language and logic from MMW and
-  develop the ideas further.
-- **Bring a recent 1×1 photo to our first meeting on 28 November.** I will
-  attach it to our fixed seating plan so I can identify you, check attendance
-  more quickly and record your recitation marks.
+For **Saturday, 5 December 2026**, read [Chapter 3: Proof methods](notes/chapter-03/index.qmd).
 
 :::
 

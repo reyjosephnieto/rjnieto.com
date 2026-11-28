@@ -129,32 +129,15 @@ it was mathematically coarse: its stability bound was conservative, and the
 final fault-isolation stage necessarily relied in part on empirical thresholds
 and heuristics. Time did not permit a deeper investigation of those mechanisms.
 
-In a biomedical setting, a promising experimental result is not enough. The
-intended use, assumptions, limitations, performance, and possible failure
-modes of a method must be described and validated. My purpose in returning to
-the mathematics is to understand the underlying mechanisms more fully and to
-determine whether the heuristic parts of the pipeline can be replaced,
-constrained, or justified by stronger mathematical and empirical support. The
-longer-term aim is a pipeline whose assumptions and failure modes are more
-transparent and therefore easier to examine in technical and regulatory
-review. This is not a claim that the present work is a clinically validated or
-regulator-approved system.
-
-Retinal imaging remains the immediate problem, and similar acquisition issues
-arise in industrial inspection and other computer-vision systems. My earlier
-experiments were confined to retinal images, so industrial applications remain
-a direction for further work.
+My experiments were confined to retinal images. Clinical use would require
+validation for the intended setting, including evidence of when the method
+fails. Similar acquisition problems arise in industrial inspection, where I
+have yet to test the approach.
 
 ## Current focus
 
-I am continuing to develop the mathematical foundations of this work, with a
-particular interest in making the system's behaviour more explainable. Broadly,
-this means understanding why its components respond differently when an image
-changes, stating their assumptions and limitations more clearly, and improving
-how uncertainty and possible failures are communicated.
-
-The work draws on topology, mathematical analysis, probability, and statistical
-machine learning. I am using these subjects to examine the pipeline from
-different angles rather than committing in advance to a particular theorem,
-model, or technical extension. The direction remains exploratory, and I will
-share further results when they are sufficiently developed.
+I am using topology, mathematical analysis, probability and statistical
+machine learning to understand why the two image descriptors respond
+differently to rotation and changes in exposure. Can the thresholds I chose
+in those experiments to tell the two kinds of degradation apart be justified
+mathematically?

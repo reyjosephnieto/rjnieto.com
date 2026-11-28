@@ -155,9 +155,8 @@ government and community affairs.
 **[Johns Hopkins University](https://ep.jhu.edu/programs/artificial-intelligence/){.cv-institution target="_blank" rel="noopener"}**
 
 I have accepted a place on the AI Bridge programme, leading to the Master of
-Science in Artificial Intelligence. My intended coursework focuses on
-applied machine learning, large language models,
-agentic AI, social media analytics, and building and deploying AI systems.
+Science in Artificial Intelligence. My intended focus is applied AI alignment,
+particularly the evaluation and interpretation of language-model behaviour.
 My independent study interests include recursive self-improvement.
 
 ### BSc Mathematics with First Class Honours

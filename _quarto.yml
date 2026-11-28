@@ -12,6 +12,8 @@ project:
     - assets/js/discrete-course-redirect.js
     - assets/js/home-research-background.js
     - assets/js/discrete-notes-layout.js
+    - assets/images/discrete-math-feature.png
+    - "assets/images/discrete-math-feature-*.webp"
     - "assets/fonts/ibm-plex-sans/*.woff2"
     - assets/fonts/ibm-plex-sans/OFL.txt
     - about.html
