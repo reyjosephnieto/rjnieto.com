@@ -52,24 +52,29 @@ body-classes: home-research-page
 ---
 
 ::: {.home-intro}
-::: {.home-intro-copy}
+::: {.home-intro-role}
 I serve as Assistant Secretary in the Office of the Cabinet Secretary, under the
 Office of the President of the Philippines. I use statistics and machine
 learning to help locate and analyse information for public policy.
-
-I hold a BSc in Mathematics with First Class Honours from the [University of
-Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"}.
-I have accepted a place at Johns Hopkins University on the pathway to the
-[Master of Science in Artificial
-Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/){target="_blank" rel="noopener"}.
-I’m interested in how reliably language models behave in practice and how we
-can understand their failures.
-My interests also include network science, combinatorics, and algebraic topology,
-with applications in healthcare, industry and public policy.
 :::
 
 ::: {.home-intro-photo}
 ![](assets/images/rey-joseph-nieto-portrait.jpg){.profile-photo fig-alt="Portrait of Rey Joseph RJ Nieto" width=824 height=824}
+:::
+
+::: {.home-intro-copy}
+I hold a BSc in Mathematics with First Class Honours from the [University of
+Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"}.
+In spring 2027, I’ll begin studying towards an [MS in Artificial
+Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/){target="_blank" rel="noopener"}
+at Johns Hopkins University through its AI Bridge programme.
+
+I’m interested in AI alignment and mechanistic interpretability. I want to
+understand how reliably language models behave as intended and whether we can
+trace their failures to specific computations inside the model.
+
+My interests also include network science, combinatorics, and algebraic topology,
+with applications in healthcare, industry and public policy.
 :::
 :::
 
@@ -87,9 +92,9 @@ Campus, and was a teaching assistant for *Mathematical Programming* at the
 ## Writing
 
 I write [*Calculated*](calculated/index.qmd), a weekly Saturday column for the
-*Manila Bulletin*. The newspaper's [author
-archive](https://mb.com.ph/author/rj-nieto){target="_blank" rel="noopener"}
-provides links to the published essays.
+*Manila Bulletin*. In [“When AI decides who is human”](https://mb.com.ph/2026/09/26/when-ai-decides-who-is-human){target="_blank" rel="noopener"},
+I ask what happens when we tell an AI system to protect people and leave it to
+decide who counts as human.
 
 ## Hobby
 

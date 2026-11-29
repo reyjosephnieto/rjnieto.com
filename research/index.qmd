@@ -13,18 +13,18 @@ toc: true
 toc-depth: 2
 ---
 
-I pursue network science, mathematics and artificial intelligence as an
-independent hobby. I am interested in how connections shape the behaviour
-of social and technological systems, and how machine learning can help us
-study those systems. I also study self-improving AI systems, with a particular
-interest in recursive self-improvement.
+My independent work in retinal imaging grew out of my mathematics dissertation
+at the University of Bristol. When I rotated retinal photographs by just three
+degrees in software, the accuracy of a classifier using topological measurements
+fell to about 55%, close to chance in that experiment. I wanted to know whether
+the pattern of failures could help identify what had gone wrong when an image
+was captured or processed.
 
-My current imaging project asks a practical question: when
-an image is blurred, rotated, resized, poorly exposed, or corrupted by sensor
-noise, how does the information extracted by a computer change? I want to
-understand whether the pattern of those changes can help identify what went
-wrong during acquisition. This project continues the work begun in my
-University of Bristol final-year dissertation.
+I also study how connections shape social and technological networks and how
+machine learning can help us understand them. My AI interests include recursive
+self-improvement and, more recently, AI alignment. I’m particularly interested
+in whether mechanistic interpretability can explain why a language model
+sometimes fails to follow an instruction.
 
 ## Retinal imaging and diabetic retinopathy
 
@@ -79,12 +79,10 @@ diabetic retinopathy. Classifiers of this kind already existed, but reproducing
 and extending established work would still have been a useful objective for a
 four-month undergraduate project.
 
-The direction changed during ablation testing, when I deliberately subjected
-the images to individual forms of degradation. A simulated rotation of roughly
-three degrees was enough to drive the selected topology-based classifier close
-to chance performance. That raised a practical question: what value would the
-classifier have if a slight change in the subject's head alignment could cause
-it to fail? The topological vectors were highly sensitive to rotation and
+In the ablation tests I introduced one form of degradation at a time.
+The rotation test made me question how useful the classifier would be if a
+slight change in the subject's head alignment could cause it to fail.
+The topological vectors were highly sensitive to rotation and
 other mechanical changes that required the image to be resampled.
 Interpolation on the pixel grid could create or destroy topological features
 even when the underlying subject had changed very little. My
