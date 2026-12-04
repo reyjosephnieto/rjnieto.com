@@ -157,7 +157,7 @@ Science in Artificial Intelligence. My intended focus is applied AI alignment,
 particularly the evaluation and interpretation of language-model behaviour.
 My independent study interests include recursive self-improvement.
 
-### BSc Mathematics with First Class Honours
+### BSc (Hons) Mathematics, first-class honours
 
 **[University of Bristol](https://www.bristol.ac.uk/){.cv-institution target="_blank" rel="noopener"}** ·
 *Bristol, United Kingdom*<br>

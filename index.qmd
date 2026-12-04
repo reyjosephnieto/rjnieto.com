@@ -63,7 +63,7 @@ learning to help locate and analyse information for public policy.
 :::
 
 ::: {.home-intro-copy}
-I hold a BSc in Mathematics with First Class Honours from the [University of
+I hold a BSc (Hons) in Mathematics with first-class honours from the [University of
 Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"}.
 In spring 2027, I’ll begin studying towards an [MS in Artificial
 Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/){target="_blank" rel="noopener"}
