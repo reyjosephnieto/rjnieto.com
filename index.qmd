@@ -64,16 +64,19 @@ learning to help locate and analyse information for public policy.
 
 ::: {.home-intro-copy}
 I hold a BSc (Hons) in Mathematics with first-class honours from the [University of
-Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"}.
+Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"};
+my final-year project combined machine learning with topological data analysis
+to examine the robustness of retinal-image analysis.
+
 In spring 2027, I’ll begin studying towards an [MS in Artificial
 Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/){target="_blank" rel="noopener"}
 at Johns Hopkins University through its AI Bridge programme.
-
 I’m interested in AI alignment and mechanistic interpretability. I want to
 understand how reliably language models behave as intended and whether we can
 trace their failures to specific computations inside the model.
+I also study recursive self-improvement in AI systems.
 
-My interests also include network science, combinatorics, and algebraic topology,
+My interests include network science, combinatorics, and algebraic topology,
 with applications in healthcare, industry and public policy.
 :::
 :::
@@ -98,18 +101,15 @@ decide who counts as human.
 
 ## Hobby
 
-My hobby is [independent work in network science, mathematics and
-AI](research/index.qmd). My current imaging project asks how
-image-analysis methods respond when images are rotated, resized, poorly
-exposed, or degraded by sensor noise, and whether those response patterns can
-help identify acquisition problems. The work continues my University of Bristol dissertation,
+My [current imaging project](research/index.qmd) combines machine learning
+with topological data analysis to study how image-analysis methods respond when
+images are rotated, resized, poorly exposed, or degraded by sensor noise, and
+whether those response patterns can help identify acquisition problems. The work
+continues my University of Bristol dissertation,
 *Computational Stability of Cubical Homology*; the
 [thesis](https://github.com/reyjosephnieto/ph/blob/main/Nieto_TDA_Public_20260430.pdf){target="_blank" rel="noopener"}
 and [Python implementation](https://github.com/reyjosephnieto/ph){target="_blank" rel="noopener"}
 are publicly available.
-
-I also study self-improving AI systems, with a particular interest in recursive
-self-improvement.
 
 ## Earlier work
 

@@ -1,7 +1,7 @@
 ---
 title: "Hobby"
 subtitle: "Independent work in network science, mathematics and AI"
-description: "RJ Nieto's independent interests in network science, artificial intelligence and mathematics, including work on the reliability of image-analysis methods."
+description: "RJ Nieto's independent work in network science, AI and mathematics, including machine learning and topological data analysis for retinal imaging."
 image: "/assets/images/research/diabetic-retinopathy-visual-field.webp"
 image-alt: "A clear view of children playing football beside a blurred and obscured view representing possible sight loss"
 canonical-url: "https://rjnieto.com/research/"
@@ -14,11 +14,12 @@ toc-depth: 2
 ---
 
 My independent work in retinal imaging grew out of my mathematics dissertation
-at the University of Bristol. When I rotated retinal photographs by just three
-degrees in software, the accuracy of a classifier using topological measurements
-fell to about 55%, close to chance in that experiment. I wanted to know whether
-the pattern of failures could help identify what had gone wrong when an image
-was captured or processed.
+at the University of Bristol, which combined machine learning with topological
+data analysis. When I rotated retinal photographs by just three degrees in
+software, the accuracy of a classifier using topological measurements fell to
+about 55%, close to chance in that experiment. I wanted to know whether the
+pattern of failures could help identify what had gone wrong when an image was
+captured or processed.
 
 I also study how connections shape social and technological networks and how
 machine learning can help us understand them. My AI interests include recursive
@@ -79,6 +80,12 @@ diabetic retinopathy. Classifiers of this kind already existed, but reproducing
 and extending established work would still have been a useful objective for a
 four-month undergraduate project.
 
+I trained regularised logistic regression classifiers on topological and
+geometric features extracted from unaltered retinal images, using Python and
+scikit-learn. I then tested the models on degraded versions of held-out images
+without retraining, using changes in accuracy to measure the robustness of each
+feature set.
+
 In the ablation tests I introduced one form of degradation at a time.
 The rotation test made me question how useful the classifier would be if a
 slight change in the subject's head alignment could cause it to fail.
@@ -105,17 +112,17 @@ robust under several photometric changes, including exposure drift and
 quantisation, although not under every form of noise. Log-transformed Hu
 moments, which are geometric descriptors based on an image's overall shape,
 showed a broadly reverse profile: they were comparatively strong under
-mechanical transformations but weaker under changes in intensity. Instead of
-asking either representation to serve as the classifier by itself, I treated
-them as two complementary, or “orthogonal”, controls.
+mechanical transformations but weaker under changes in intensity. These
+contrasting classifier responses allowed me to treat the two feature sets as
+complementary, or “orthogonal”, controls.
 
 I organised their contrasting failure profiles into what I called the
 Differential Failure Matrix. It was designed to test whether signatures
 associated with alignment and resampling could be distinguished from signatures
-associated with radiometric degradation. The final project was therefore not
-the classifier I had originally planned. It treated an apparent weakness of the
-cubical-persistence pipeline as a possible signal for a coarse fault-isolation
-heuristic. The code and supporting material are available in the project's
+associated with radiometric degradation. The project used the classifiers as
+probes for a coarse fault-isolation heuristic, treating an apparent weakness of
+the cubical-persistence pipeline as a possible signal of acquisition problems.
+The code and supporting material are available in the project's
 [GitHub repository](https://github.com/reyjosephnieto/ph){target="_blank" rel="noopener"}.
 
 ### Questions left by the dissertation

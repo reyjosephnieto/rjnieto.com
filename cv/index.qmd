@@ -183,11 +183,13 @@ macroeconomics.
 
 *Final-year BSc dissertation, University of Bristol · 2026 · Paper Mark: 90%*
 
-I developed and tested a reproducible, parallelised Python pipeline for
-cubical persistent homology on 400 retinal images across ten perturbation
-protocols and 170 settings. The study examined whether contrasting topological
-and geometric response profiles could help distinguish spatial misalignment
-from radiometric corruption.
+I developed and tested a reproducible, parallelised Python pipeline combining
+machine learning with cubical persistent homology on 400 retinal images across
+ten perturbation protocols and 170 settings. Using scikit-learn, I trained
+regularised logistic regression classifiers on topological and geometric
+features from clean images, then tested their robustness on altered images
+without retraining. The study examined whether contrasting response profiles
+could help distinguish spatial misalignment from radiometric corruption.
 I continue this work independently, studying the reliability of image-analysis
 methods under rotation, resizing, exposure changes and sensor noise.
 
