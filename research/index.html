@@ -96,7 +96,11 @@ ul.task-list li input[type="checkbox"] {
   },
   "jobTitle": "Assistant Secretary",
   "knowsAbout": [
+    "AI alignment",
+    "Mechanistic interpretability",
     "Network science",
+    "Combinatorics",
+    "Algebraic topology",
     "Artificial intelligence",
     "Machine learning",
     "Topological data analysis",
@@ -143,7 +147,6 @@ ul.task-list li input[type="checkbox"] {
 <body class="nav-fixed quarto-light">
 <span id="page-top" class="page-top-anchor" aria-hidden="true"></span>
 <a class="skip-link" href="#quarto-document-content">Skip to main content</a>
-
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
@@ -223,7 +226,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>My independent work in retinal imaging grew out of my mathematics dissertation at the University of Bristol, which combined machine learning with topological data analysis. When I rotated retinal photographs by just three degrees in software, the accuracy of a classifier using topological measurements fell to about 55%, close to chance in that experiment. I wanted to know whether the pattern of failures could help identify what had gone wrong when an image was captured or processed.</p>
-<p>I also study how connections shape social and technological networks and how machine learning can help us understand them. My AI interests include recursive self-improvement and, more recently, AI alignment. I’m particularly interested in whether mechanistic interpretability can explain why a language model sometimes fails to follow an instruction.</p>
+<p>My wider interests include AI alignment, mechanistic interpretability, network science, combinatorics and algebraic topology, with applications in healthcare, industry and public policy.</p>
 <section id="retinal-imaging-and-diabetic-retinopathy" class="level2">
 <h2 class="anchored" data-anchor-id="retinal-imaging-and-diabetic-retinopathy">Retinal imaging and diabetic retinopathy</h2>
 <p>My interest in retinal imaging has a personal origin in an experience with diabetic retinopathy. It led me to take a particular interest in the reliability of retinal-image analysis.</p>
@@ -238,7 +241,7 @@ Figure&nbsp;1: An ordinary moment as children grow up. The second view represent
 </figure>
 </div>
 <p>The NHS Diabetic Eye Screening Programme offers a practical setting for this question. Fundus photographs are assessed against defined <a href="https://www.gov.uk/government/publications/diabetic-eye-screening-retinal-image-grading-criteria" target="_blank" rel="noopener">feature-based criteria</a> within a structured <a href="https://www.gov.uk/government/publications/diabetic-eye-screening-pathway-requirements-specification/diabetic-eye-screening-pathway-requirements-specification" target="_blank" rel="noopener">grading and referral pathway</a>. Trained graders inspect the images, uncertain or referable findings receive further review, and people who may need treatment are referred for clinical assessment.</p>
-<div id="fig-retinal-motivation" class="quarto-float quarto-figure quarto-figure-center anchored" decoding="async" loading="lazy" style="width:92%" alt="A colour retinal fundus photograph with two boxed regions enlarged alongside it. One enlargement marks a red lesion as a connected blob; the other marks several loops in the retinal vasculature.">
+<div id="fig-retinal-motivation" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" style="width:92%" decoding="async" alt="A colour retinal fundus photograph with two boxed regions enlarged alongside it. One enlargement marks a red lesion as a connected blob; the other marks several loops in the retinal vasculature.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-retinal-motivation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../assets/images/research/fives-214d-blobs-loops.webp" style="width:92%" loading="lazy" decoding="async" alt="A colour retinal fundus photograph with two boxed regions enlarged alongside it. One enlargement marks a red lesion as a connected blob; the other marks several loops in the retinal vasculature." width="900" height="439" class="figure-img">
@@ -255,7 +258,7 @@ Figure&nbsp;2: A diabetic-retinopathy fundus image, annotated for my thesis to e
 <p>My original intention was to produce a topology-informed classifier for diabetic retinopathy. Classifiers of this kind already existed, but reproducing and extending established work would still have been a useful objective for a four-month undergraduate project.</p>
 <p>I trained regularised logistic regression classifiers on topological and geometric features extracted from unaltered retinal images, using Python and scikit-learn. I then tested the models on degraded versions of held-out images without retraining, using changes in accuracy to measure the robustness of each feature set.</p>
 <p>In the ablation tests I introduced one form of degradation at a time. The rotation test made me question how useful the classifier would be if a slight change in the subject’s head alignment could cause it to fail. The topological vectors were highly sensitive to rotation and other mechanical changes that required the image to be resampled. Interpolation on the pixel grid could create or destroy topological features even when the underlying subject had changed very little. My <a href="https://github.com/reyjosephnieto/ph/blob/main/Nieto_TDA_Public_20260430.pdf" target="_blank" rel="noopener">undergraduate thesis</a> described this behaviour as <em>grid shattering</em>.</p>
-<div id="fig-grid-shattering" class="quarto-float quarto-figure quarto-figure-center anchored" decoding="async" loading="lazy" style="width:100%" alt="Four-panel schematic of a continuous retinal vascular loop and its sampled pixel representation. When aligned, the sampled pixels retain an intact loop. After a slight rotation and resampling, the same underlying vascular structure becomes fragmented on the pixel grid.">
+<div id="fig-grid-shattering" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" style="width:100%" decoding="async" alt="Four-panel schematic of a continuous retinal vascular loop and its sampled pixel representation. When aligned, the sampled pixels retain an intact loop. After a slight rotation and resampling, the same underlying vascular structure becomes fragmented on the pixel grid.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-grid-shattering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../assets/images/research/grid-shattering-abstract.webp" style="width:100%" loading="lazy" decoding="async" alt="Four-panel schematic of a continuous retinal vascular loop and its sampled pixel representation. When aligned, the sampled pixels retain an intact loop. After a slight rotation and resampling, the same underlying vascular structure becomes fragmented on the pixel grid." width="1254" height="1254" class="figure-img">
