@@ -40,9 +40,9 @@ body-classes: cv-page
 
 Public servant and mathematician with a background in quantitative research,
 university teaching, journalism, and strategic communications.
-My research interests include AI alignment and the mechanistic interpretability
-of language models, alongside network science, combinatorics and algebraic
-topology.
+My interests include AI alignment, mechanistic interpretability, network science,
+combinatorics and algebraic topology, with applications in healthcare, industry
+and public policy.
 
 **LinkedIn:** [linkedin.com/in/rjosephnieto](https://www.linkedin.com/in/rjosephnieto/){target="_blank" rel="noopener"}
 
@@ -148,14 +148,20 @@ government and community affairs.
 
 ## Education
 
-### Artificial Intelligence (MS pathway)
+### MS Artificial Intelligence
 
 **[Johns Hopkins University](https://ep.jhu.edu/programs/artificial-intelligence/){.cv-institution target="_blank" rel="noopener"}**
 
-I have accepted a place on the AI Bridge programme, leading to the Master of
-Science in Artificial Intelligence. My intended focus is applied AI alignment,
-particularly the evaluation and interpretation of language-model behaviour.
-My independent study interests include recursive self-improvement.
+I am studying towards the MS in Artificial Intelligence, with an interest in
+AI alignment and mechanistic interpretability.
+
+### MSc Science, Technology, Engineering and Public Policy (STEaPP)
+
+**[University College London (UCL)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc){.cv-institution target="_blank" rel="noopener"}**<br>
+2026–Present
+
+I am studying towards the MSc, with the aim of applying scientific and
+technical knowledge to public policy.
 
 ### BSc (Hons) Mathematics, first-class honours
 

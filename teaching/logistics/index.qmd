@@ -257,12 +257,12 @@ Other absence rules:
 ## About me {#about-me}
 
 - **Education:** first-class BSc in Mathematics, University of Bristol, England (2026).
-- **Postgraduate study:** accepted onto Johns Hopkins University's AI Bridge pathway to the [Master of Science in Artificial Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/).
+- **Postgraduate study:** studying towards the [MS in Artificial Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/) at Johns Hopkins University and the [MSc in Science, Technology, Engineering and Public Policy (STEaPP)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc) at University College London (UCL).
 - **Teaching:** previously taught Mathematics in the Modern World and Living
   in the IT Era at BulSU San Rafael; formerly a teaching assistant for
   Mathematical Programming at Bristol.
 - **Work:** Assistant Secretary at the Office of the Cabinet Secretary,
   Office of the President, working on policy analytics during weekdays.
-- **Interests:** network science, AI and machine learning, topological
-  data analysis, probability and combinatorics, with applications in
-  healthcare, industry and public policy.
+- **Interests:** AI alignment, mechanistic interpretability, network science,
+  combinatorics and algebraic topology, with applications in healthcare,
+  industry and public policy.

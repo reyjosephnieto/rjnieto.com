@@ -21,11 +21,9 @@ about 55%, close to chance in that experiment. I wanted to know whether the
 pattern of failures could help identify what had gone wrong when an image was
 captured or processed.
 
-I also study how connections shape social and technological networks and how
-machine learning can help us understand them. My AI interests include recursive
-self-improvement and, more recently, AI alignment. I’m particularly interested
-in whether mechanistic interpretability can explain why a language model
-sometimes fails to follow an instruction.
+My wider interests include AI alignment, mechanistic interpretability, network
+science, combinatorics and algebraic topology, with applications in healthcare,
+industry and public policy.
 
 ## Retinal imaging and diabetic retinopathy
 
