@@ -64,7 +64,9 @@ learning to help locate and analyse information for public policy.
 
 ::: {.home-intro-copy}
 [**Education.**]{#education} I read Mathematics at the [University of
-Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"}.
+Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"},
+with modules built around computational methods for artificial intelligence
+and machine learning.
 I am now reading [Artificial
 Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/){target="_blank" rel="noopener"}
 at Johns Hopkins University and [Science, Technology, Engineering and Public
