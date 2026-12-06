@@ -26,6 +26,7 @@ project:
     - teaching/bulsu/math-modern-world/index.html
     - teaching/bulsu/living-it-era/index.html
     - "teaching/bulsu/discrete-math/lecture-notes/*.pdf"
+    - teaching/bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf
     - "teaching/bulsu/discrete-math/images/*.webp"
     - "teaching/bulsu/discrete-math/images/thumbnails/*.webp"
     - "teaching/bulsu/math-modern-world/lecture-notes/*.pdf"

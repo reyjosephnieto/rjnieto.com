@@ -94,7 +94,7 @@ body-classes: discrete-course-page
 
 | Date | Assessment |
 |---|---|
-| 19 December 2026 | Problem Set 1 due |
+| 21 December 2026 | Problem Sheet 1 due |
 | 9 January 2027 | Problem Set 2 due |
 | 30 January 2027 | Midterm examination |
 | 13 February 2027 | Problem Set 3 due |
@@ -148,6 +148,8 @@ $$
 
 ## Problem sets {#problem-sheets}
 
+[Download Problem Sheet 1 (PDF)](../bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf){.btn .btn-primary .btn-sm}
+
 - **All submissions must be handwritten.**
 - Each problem set will allow **at least two weeks** for completion.
 - Late or missing submissions receive **zero** unless an accepted excuse
@@ -165,8 +167,6 @@ $$
   require a different solution.
 - If you cannot give even a basic account of your own reasoning, the
   problem set receives **zero**.
-
-Problem sets will be posted here when issued.
 
 ## Course policies {#course-policies}
 

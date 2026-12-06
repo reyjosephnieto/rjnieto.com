@@ -17,6 +17,7 @@ body-classes: discrete-course-page
 
 ::: {#changelog}
 
+- **7 December 2026.** Released [Problem Sheet 1](../bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf) on Chapters 1 and 2. It is due on 21 December.
 - **5 December 2026.** Updated the instructor's postgraduate studies and interests in [Logistics](../logistics/index.qmd).
 - **29 November 2026.** The next reading is [Chapter 3: Proof methods](../notes/chapter-03/index.qmd) for 5 December. The course banner now uses smaller images on phones.
 - **28 November 2026.** The first-meeting notice asked students to read the [Introduction](../notes/chapter-00/index.qmd), [Chapter 1](../notes/chapter-01/index.qmd) and [Chapter 2](../notes/chapter-02/index.qmd), and to bring a recent 1×1 photo for the seating plan, attendance checks and recitation records.

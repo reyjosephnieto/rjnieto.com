@@ -18,7 +18,9 @@ body-classes: discrete-course-page
 
 ::: {#announcements .callout-important title="Announcements"}
 
-For **Saturday, 5 December 2026**, read [Chapter 3: Proof methods](notes/chapter-03/index.qmd).
+**Problem Sheet 1** covers Chapters 1 and 2. Submit handwritten solutions to **Questions 16–20** by **Monday, 21 December 2026**.
+
+[Download Problem Sheet 1 (PDF)](bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf){.btn .btn-primary .btn-sm}
 
 :::
 
