@@ -148,11 +148,11 @@ government and community affairs.
 
 ## Education
 
-### MS Artificial Intelligence
+### MSc Artificial Intelligence
 
-**[Johns Hopkins University](https://ep.jhu.edu/programs/artificial-intelligence/){.cv-institution target="_blank" rel="noopener"}**
+**[University of Leeds](https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc){.cv-institution target="_blank" rel="noopener"}**
 
-I am studying towards the MS in Artificial Intelligence, with an interest in
+I am studying towards the MSc in Artificial Intelligence, with an interest in
 AI alignment and mechanistic interpretability.
 
 ### MSc Science, Technology, Engineering and Public Policy (STEaPP)

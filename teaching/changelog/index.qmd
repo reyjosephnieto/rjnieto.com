@@ -17,6 +17,7 @@ body-classes: discrete-course-page
 
 ::: {#changelog}
 
+- **12 December 2026.** Updated the instructor's postgraduate study in [Logistics](../logistics/index.qmd) to the MSc in Artificial Intelligence at the University of Leeds.
 - **7 December 2026.** Released [Problem Sheet 1](../bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf) on Chapters 1 and 2. It is due on 21 December.
 - **5 December 2026.** Updated the instructor's postgraduate studies and interests in [Logistics](../logistics/index.qmd).
 - **29 November 2026.** The next reading is [Chapter 3: Proof methods](../notes/chapter-03/index.qmd) for 5 December. The course banner now uses smaller images on phones.

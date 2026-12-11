@@ -257,7 +257,7 @@ Other absence rules:
 ## About me {#about-me}
 
 - **Education:** first-class BSc in Mathematics, University of Bristol, England (2026).
-- **Postgraduate study:** studying towards the [MS in Artificial Intelligence](https://ep.jhu.edu/programs/artificial-intelligence/) at Johns Hopkins University and the [MSc in Science, Technology, Engineering and Public Policy (STEaPP)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc) at University College London (UCL).
+- **Postgraduate study:** studying towards the [MSc in Artificial Intelligence](https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc) at the University of Leeds and the [MSc in Science, Technology, Engineering and Public Policy (STEaPP)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc) at University College London (UCL).
 - **Teaching:** previously taught Mathematics in the Modern World and Living
   in the IT Era at BulSU San Rafael; formerly a teaching assistant for
   Mathematical Programming at Bristol.
