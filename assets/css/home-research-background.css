@@ -1,33 +1,34 @@
-/* Decorative geometry and stacking; site-theme.scss owns the shared palette. */
-:is(.home-research-page, .research-background-page).home-research-ready {
+/* A fixed, decorative layer. Keep the reading surface still when scrolling. */
+.home-research-ready {
   position: relative;
   isolation: isolate;
 }
 
-:is(.home-research-page, .research-background-page) .home-research-backdrop {
+.home-research-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   width: 100%;
   height: var(--home-research-height, 100vh);
   overflow: hidden;
-  background: #111b26;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse at 85% 22%, rgb(27 71 83 / 40%), transparent 53%),
+    radial-gradient(ellipse at 11% 82%, rgb(24 56 77 / 43%), transparent 50%),
+    #0d1823;
 }
 
-:is(.home-research-page, .research-background-page) .home-research-canvas {
+.home-research-canvas {
   display: block;
   width: 100%;
   height: 100%;
+  opacity: .25;
+  /* Soften the lines across the reading column without cutting the paths. */
+  mask-image: linear-gradient(to right, #000 5%, #0007 33%, #0007 67%, #000 95%);
 }
 
-:is(.home-research-page, .research-background-page) .home-research-backdrop::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  --research-veil-opacity: 0.62;
-  background: rgb(12 20 30 / var(--research-veil-opacity));
-  pointer-events: none;
+.home-research-page .home-research-canvas {
+  opacity: .47;
 }
 
 .home-research-ready #quarto-content,
@@ -36,23 +37,25 @@
   z-index: 1;
 }
 
-/* Main pages retain the same composition with less foreground movement. */
-.research-background-page:not(.home-research-page) .home-research-canvas {
-  opacity: 0.58;
-}
-
-.research-background-page:not(.home-research-page) .home-research-backdrop::before {
-  --research-veil-opacity: 0.74;
-}
-
-@media print {
-  :is(.home-research-page, .research-background-page) .home-research-backdrop {
-    display: none;
+@media (max-width: 1199px) {
+  .home-research-page .home-research-canvas {
+    opacity: .32;
   }
 }
 
-@media (forced-colors: active) {
-  :is(.home-research-page, .research-background-page) .home-research-backdrop {
+@media (max-width: 699px) {
+  .home-research-canvas {
+    opacity: .14;
+    mask-image: none;
+  }
+
+  .home-research-page .home-research-canvas {
+    opacity: .21;
+  }
+}
+
+@media print, (forced-colors: active), (prefers-contrast: more) {
+  .home-research-backdrop {
     display: none;
   }
 }
