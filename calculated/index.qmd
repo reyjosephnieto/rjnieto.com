@@ -12,13 +12,13 @@ header-includes: |
 toc: false
 ---
 
-The column appears in the *Manila Bulletin* every Saturday. The entries below
-link to individual columns; the newspaper also maintains an
-[author archive](https://mb.com.ph/author/rj-nieto){target="_blank" rel="noopener"}.
+I write *Calculated* for the *Manila Bulletin* every Saturday. Here are
+selected columns. The newspaper also maintains an
+[archive of my work](https://mb.com.ph/author/rj-nieto){target="_blank" rel="noopener"}.
 
 ::: {.calculated-archive}
 ::: {.calculated-entry}
-### [Who owns the future of work?](https://mb.com.ph/2026/10/17/who-owns-the-future-of-work){target="_blank" rel="noopener"}
+## [Who owns the future of work?](https://mb.com.ph/2026/10/17/who-owns-the-future-of-work){target="_blank" rel="noopener"}
 
 17 October 2026 · *Manila Bulletin*
 
@@ -30,12 +30,12 @@ access. Education and retraining matter, but so do bargaining power,
 competitive technology markets, and opportunities to build assets alongside
 skills.
 
-[Read more](https://mb.com.ph/2026/10/17/who-owns-the-future-of-work){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/10/17/who-owns-the-future-of-work){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · Who owns the future of work?" target="_blank" rel="noopener"}
 :::
 :::
 
 ::: {.calculated-entry}
-### [The Oracle of DelphAI](https://mb.com.ph/2026/10/10/the-oracle-of-delphai){target="_blank" rel="noopener"}
+## [The Oracle of DelphAI](https://mb.com.ph/2026/10/10/the-oracle-of-delphai){target="_blank" rel="noopener"}
 
 10 October 2026 · *Manila Bulletin*
 
@@ -46,12 +46,12 @@ those same tasks help beginners develop expertise. If we stop training people
 to think independently, dependence on imported intelligence could become as
 costly as dependence on imported oil.
 
-[Read more](https://mb.com.ph/2026/10/10/the-oracle-of-delphai){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/10/10/the-oracle-of-delphai){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · The Oracle of DelphAI" target="_blank" rel="noopener"}
 :::
 :::
 
 ::: {.calculated-entry}
-### [AI seeks priests](https://mb.com.ph/2026/10/03/ai-seeks-priests){target="_blank" rel="noopener"}
+## [AI seeks priests](https://mb.com.ph/2026/10/03/ai-seeks-priests){target="_blank" rel="noopener"}
 
 3 October 2026 · *Manila Bulletin*
 
@@ -62,12 +62,12 @@ who can stop it when it defeats the purpose of the rules? Effective oversight
 requires people and institutions capable of checking those claims and acting
 when safeguards fail.
 
-[Read more](https://mb.com.ph/2026/10/03/ai-seeks-priests){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/10/03/ai-seeks-priests){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · AI seeks priests" target="_blank" rel="noopener"}
 :::
 :::
 
 ::: {.calculated-entry}
-### [When AI decides who is human](https://mb.com.ph/2026/09/26/when-ai-decides-who-is-human){target="_blank" rel="noopener"}
+## [When AI decides who is human](https://mb.com.ph/2026/09/26/when-ai-decides-who-is-human){target="_blank" rel="noopener"}
 
 26 September 2026 · *Manila Bulletin*
 
@@ -78,28 +78,28 @@ system count as human? As we give machines more information and authority,
 the gaps between our intentions and their instructions become harder to
 dismiss as merely technical problems.
 
-[Read more](https://mb.com.ph/2026/09/26/when-ai-decides-who-is-human){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/09/26/when-ai-decides-who-is-human){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · When AI decides who is human" target="_blank" rel="noopener"}
 :::
 :::
 
 ::: {.calculated-entry}
-### [Can the world even afford an AI apocalypse?](https://mb.com.ph/2026/09/18/can-the-world-even-afford-an-ai-apocalypse){target="_blank" rel="noopener"}
+## [Can the world even afford an AI apocalypse?](https://mb.com.ph/2026/09/18/can-the-world-even-afford-an-ai-apocalypse){target="_blank" rel="noopener"}
 
 19 September 2026 · *Manila Bulletin*
 
 ::: {.calculated-excerpt}
-The lever is not merely unaffordable; under the present AI paradigm, it may not
-yet exist. Smaller models that run locally remain useful, and a new architecture
-may offer a better path. What remains doubtful is whether today’s large language
-models can become superintelligent simply by feeding them ever more chips,
-electricity, and capital.
+Most frontier large language models still descend from the transformer
+architecture introduced in 2017. Training methods have improved, but the
+industry has also relied on making models larger. Without another architectural
+leap, progress means throwing more money and physical resources at the same
+basic technology. Both are finite.
 
-[Read more](https://mb.com.ph/2026/09/18/can-the-world-even-afford-an-ai-apocalypse){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/09/18/can-the-world-even-afford-an-ai-apocalypse){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · Can the world even afford an AI apocalypse?" target="_blank" rel="noopener"}
 :::
 :::
 
 ::: {.calculated-entry}
-### [Injecting more diskarte into the diploma](https://mb.com.ph/2026/09/12/injecting-more-diskarte-into-the-diploma){target="_blank" rel="noopener"}
+## [Injecting more diskarte into the diploma](https://mb.com.ph/2026/09/12/injecting-more-diskarte-into-the-diploma){target="_blank" rel="noopener"}
 
 12 September 2026 · *Manila Bulletin*
 
@@ -109,12 +109,12 @@ say education prepares students for life. Perhaps that preparation can include
 practical matters such as opening a bank account, reading a payslip, dealing
 with government agencies, and starting a small business.
 
-[Read more](https://mb.com.ph/2026/09/12/injecting-more-diskarte-into-the-diploma){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/09/12/injecting-more-diskarte-into-the-diploma){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · Injecting more diskarte into the diploma" target="_blank" rel="noopener"}
 :::
 :::
 
 ::: {.calculated-entry}
-### [There's something about Alex](https://mb.com.ph/2026/09/05/theres-something-about-alex){target="_blank" rel="noopener"}
+## [There's something about Alex](https://mb.com.ph/2026/09/05/theres-something-about-alex){target="_blank" rel="noopener"}
 
 5 September 2026 · *Manila Bulletin*
 
@@ -125,7 +125,7 @@ Frankly, I find that a little embarrassing. I did not have that kind of
 self-awareness at her age. I am not sure I had it even much later, when I
 already had an audience of my own.
 
-[Read more](https://mb.com.ph/2026/09/05/theres-something-about-alex){.btn .btn-outline-primary .btn-sm .calculated-read-more target="_blank" rel="noopener"}
+[Read more](https://mb.com.ph/2026/09/05/theres-something-about-alex){.btn .btn-outline-primary .btn-sm .calculated-read-more aria-label="Read more · There's something about Alex" target="_blank" rel="noopener"}
 :::
 :::
 :::

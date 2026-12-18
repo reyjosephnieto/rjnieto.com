@@ -39,7 +39,7 @@ body-classes: cv-page
 ---
 
 Public servant and mathematician with a background in quantitative research,
-university teaching, journalism, and strategic communications.
+university teaching, journalism and strategic communications.
 My interests include AI alignment, mechanistic interpretability, network science,
 combinatorics and algebraic topology, with applications in healthcare, industry
 and public policy.
@@ -55,24 +55,24 @@ and public policy.
 *Manila, Philippines*<br>
 September 2026–Present
 
-I use statistics and machine learning for policy analysis. I use semantic
-search and knowledge graphs to find related evidence across documents.
+I use statistics and machine learning to analyse public policy, and semantic
+search and knowledge graphs to trace related evidence across documents.
 
 ### Opinion Columnist
 
 **[*Manila Bulletin*](https://mb.com.ph/){.cv-institution target="_blank" rel="noopener"}**<br>
 2020–2021; 2026–Present
 
-I write [*Calculated*](../calculated/index.qmd), a weekly Saturday opinion
-column. I previously wrote the weekly *Thinking Pinoy* column from 2020 to 2021.
+I write the Saturday column [*Calculated*](../calculated/index.qmd).
+From 2020 to 2021, I wrote the weekly *Thinking Pinoy* column.
 
 ### Instructor (Mathematics and IT)
 
 **[Bulacan State University](https://bulsu.edu.ph/){.cv-institution target="_blank" rel="noopener"}** · *Bulacan, Philippines*<br>
 2026–Present
 
-I teach part-time undergraduate Saturday classes in
-[*Discrete Mathematics*](../teaching/index.qmd) at the Bustos Campus.
+I teach [*Discrete Mathematics*](../teaching/index.qmd) part-time to
+first-year IT students at the Bustos Campus on Saturdays.
 I previously taught *Mathematics in the Modern World* and *Living in the IT Era*
 at the San Rafael Campus.
 
@@ -82,8 +82,8 @@ at the San Rafael Campus.
 2025–2026<br>
 Official title: *Mathematical Programming Demonstrator*
 
-I supported second-year mathematics students with Python, numerical methods,
-debugging, and computational problem-solving.
+I helped second-year mathematics students implement numerical methods
+in Python and debug their programs.
 
 ### Host, *PTV-4 Pre-SONA Special*
 
@@ -91,17 +91,17 @@ debugging, and computational problem-solving.
 2024
 
 I hosted coverage ahead of the Philippine President's State of the Nation
-Address, interviewing Cabinet officials about government programmes,
-departmental performance, and policy implementation.
+Address, interviewing Cabinet officials about their departments' programmes,
+performance and implementation of government policy.
 
 ### Founder and Editor-in-Chief
 
 ***Thinking Pinoy***<br>
 2015–2023
 
-I founded and managed a platform reaching an aggregate audience of more than
-two million followers across its social-media channels and directed editorial
-work on government, economic policy, foreign affairs, and national developments.
+I founded and ran *Thinking Pinoy* and directed its coverage of government,
+economic policy, foreign affairs and national news. Its social media accounts
+had more than two million followers in total.
 
 ### Television Host and Commentator
 
@@ -109,16 +109,16 @@ work on government, economic policy, foreign affairs, and national developments.
 2020–2022
 
 I hosted a weekday current-affairs programme featuring commentary and
-interviews with officials, public figures, and subject specialists.
+interviews with officials, public figures and subject specialists.
 
 ### Project Co-Lead, PPEniTP Initiative
 
 **PPEniTP Initiative**<br>
 2020–2021
 
-I coordinated donors, hospitals, distribution partners, local government
-units, and nationwide logistics. Collectively, the initiative delivered more
-than PHP 25 million in personal protective equipment to over 100 hospitals.
+I coordinated deliveries with donors, hospitals, distribution partners and
+local government units across the Philippines. We delivered more than
+PHP 25 million worth of personal protective equipment to over 100 hospitals.
 
 ### Radio Programme Co-host
 
@@ -133,18 +133,18 @@ current-affairs programme.
 **[Department of Foreign Affairs](https://dfa.gov.ph/){.cv-institution target="_blank" rel="noopener"}, Office of the Undersecretary for Migrant Workers' Affairs**<br>
 2017
 
-I produced digital material explaining policies, programmes, and consular
-information for overseas Filipinos.
+I produced online material explaining government policies, programmes
+and consular services to overseas Filipinos.
 
 ### Earlier Writing and Communications Experience
 
 **[Ability with Innovation LLC](https://awi.com/){.cv-institution target="_blank" rel="noopener"}; international clients; [*Sun.Star Davao*](https://www.sunstar.com.ph/davao){.cv-institution target="_blank" rel="noopener"}**<br>
 2009–2015
 
-I prepared technical and commercial proposals for government, supranational,
-and energy-sector clients; completed writing and editing assignments for more
-than 30 clients across North America, Europe, and Australia; and reported on
-government and community affairs.
+I prepared technical and commercial proposals for governments, supranational
+organisations and energy companies. I also wrote and edited material for more
+than 30 clients in North America, Europe and Australia, and reported on
+government and community affairs for *Sun.Star Davao*.
 
 ## Education
 
@@ -152,7 +152,7 @@ government and community affairs.
 
 **[University of Leeds](https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc){.cv-institution target="_blank" rel="noopener"}**
 
-I am studying towards the MSc in Artificial Intelligence, with an interest in
+I am working towards the MSc in Artificial Intelligence, with an interest in
 AI alignment and mechanistic interpretability.
 
 ### MSc Science, Technology, Engineering and Public Policy (STEaPP)
@@ -160,8 +160,8 @@ AI alignment and mechanistic interpretability.
 **[University College London (UCL)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc){.cv-institution target="_blank" rel="noopener"}**<br>
 2026–Present
 
-I am studying towards the MSc, with the aim of applying scientific and
-technical knowledge to public policy.
+I am studying how scientific evidence and technical expertise inform public
+policy.
 
 ### BSc (Hons) Mathematics, first-class honours
 
@@ -169,13 +169,14 @@ technical knowledge to public policy.
 *Bristol, United Kingdom*<br>
 2023–2026
 
-Selected advanced and computational study included persistent homology and
-algebraic stability; mathematical logic and group theory; combinatorics, graph
-theory, and linear algebra; metric-space topology and stochastic processes;
-generalised linear models and statistical machine learning; neural networks and
-large language models; optimisation and dynamic programming; and cryptography.
-I also completed a 40-credit Economics unit in microeconomics and
-macroeconomics.
+I studied persistent homology, algebraic stability, metric space topology,
+mathematical logic, group theory, combinatorics, graph theory and linear
+algebra. My work in probability and statistics included stochastic processes,
+generalised linear models and statistical machine learning.
+
+I also studied neural networks, large language models, optimisation, dynamic
+programming and cryptography, and completed a 40-credit Economics unit
+covering microeconomics and macroeconomics.
 
 ### Foundation Certificate in Business, Law and Social Sciences, Distinction
 
@@ -187,17 +188,20 @@ macroeconomics.
 
 ### Computational Stability of Cubical Homology
 
-*Final-year BSc dissertation, University of Bristol · 2026 · Paper Mark: 90%*
+*Final-year BSc dissertation, University of Bristol · 2026 · Paper mark: 90%*
 
-I developed and tested a reproducible, parallelised Python pipeline combining
-machine learning with cubical persistent homology on 400 retinal images across
-ten perturbation protocols and 170 settings. Using scikit-learn, I trained
-regularised logistic regression classifiers on topological and geometric
-features from clean images, then tested their robustness on altered images
-without retraining. The study examined whether contrasting response profiles
-could help distinguish spatial misalignment from radiometric corruption.
-I continue this work independently, studying the reliability of image-analysis
-methods under rotation, resizing, exposure changes and sensor noise.
+I developed a reproducible, parallelised Python pipeline combining machine
+learning with cubical persistent homology. I used 400 retinal photographs,
+ten types of image degradation and 170 settings, including the unaltered
+baseline.
+
+Using scikit-learn, I trained regularised logistic regression classifiers
+on topological and geometric features of the original images. I then tested
+them on altered versions of held-out images without retraining. I wanted
+to know whether the differences in their errors could help distinguish
+misalignment from changes in image intensity. I [continue this work
+independently](../research/index.qmd), studying the effects of rotation,
+resizing, exposure changes and sensor noise.
 
 [View the public dissertation and implementation](https://github.com/reyjosephnieto/ph){target="_blank" rel="noopener"}.
 
@@ -215,22 +219,22 @@ and implementation choices.
 *Foundation Certificate extended project, Kaplan International College London ·
 2023*
 
-I synthesised legal, economic, and public-source evidence to compare proposed
-safeguards for the Philippine Maharlika Investment Fund with institutional
-failures identified in the 1MDB case. Kaplan selected the paper as an anonymised
-model for future cohorts.
+I drew on legal and economic analyses and other public sources to compare the
+proposed safeguards for the Philippine Maharlika Investment Fund with the
+institutional failures in the 1MDB case. Kaplan selected an anonymised
+version of the paper as a model for subsequent students.
 
 ## Technical and language skills
 
 - **Statistical and AI methods:** statistical analysis, machine learning,
   natural language processing, generative AI, semantic search, knowledge
   graphs and retrieval-augmented generation (RAG), including GraphRAG
-- **Programming languages:** Python, R, MATLAB, and Java
-- **Python ecosystem:** scientific computing and machine learning (NumPy,
-  SciPy, scikit-learn, PyTorch, and TensorFlow); computer vision and
-  visualisation (OpenCV and Matplotlib); topological data analysis (GUDHI and
-  Ripser)
-- **Development and publishing:** Git/GitHub, Quarto, and LaTeX
+- **Programming languages:** Python, R, MATLAB and Java
+- **Scientific computing and machine learning:** NumPy, SciPy, scikit-learn,
+  PyTorch and TensorFlow
+- **Computer vision and visualisation:** OpenCV and Matplotlib
+- **Topological data analysis:** GUDHI and Ripser
+- **Development and publishing:** Git, GitHub, Quarto and LaTeX
 - **Spoken languages:** English and Tagalog (fluent)
 
 ## Email

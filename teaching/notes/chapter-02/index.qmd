@@ -128,9 +128,9 @@ For the implication $P\to Q$, we say that $P$ is a **sufficient condition for** 
 
 Consequently, "$P$ is necessary for $Q$" means $Q\to P$, whereas "$P$ is sufficient for $Q$" means $P\to Q$. The direction depends on which condition is being described as necessary or sufficient, rather than its position at the beginning of the sentence.
 
-[**Example 2.2.**]{#example-2.2.} Suppose a practice portal grants access exactly when an account is verified *and* its payment is recorded. For one account, let $V$ mean "the account is verified", $C$ mean "its payment is recorded" and $A$ mean "access is granted". The complete rule is $$A\leftrightarrow(V\land C).$$ Verification is necessary for access: $A\to V$. It is not sufficient on its own. If $V$ is `TRUE` but $C$ is `FALSE`, then $V\land C$ is false, so access is not granted. The same reasoning shows that payment is necessary but is not sufficient on its own.
+[**Example 2.2.**]{#example-2.2.} Suppose a practice portal grants access exactly when an account is verified *and* its payment is recorded. For one account, let $V$ mean "the account is verified", $C$ mean "its payment is recorded" and $A$ mean "access is granted". The complete rule is $$A\leftrightarrow(V\land C).$$ Verification is necessary for access: $A\to V$. It is not sufficient on its own. If $V$ is `TRUE` but $C$ is `FALSE`, then $V\land C$ is false, so access is not granted. The same reasoning shows that a recorded payment is necessary but is not sufficient on its own.
 
-Together, verification and payment are sufficient: $(V\land C)\to A$. They are also necessary: $A\to(V\land C)$. The biconditional records both directions, which is what "exactly when" expresses here.
+Together, verification and a recorded payment suffice for access, so $(V\land C)\to A$. They are also necessary: $A\to(V\land C)$. The biconditional records both directions, which is what "exactly when" expresses here.
 
 ## 2.2 Converse, inverse and contrapositive {#ch2:related}
 
@@ -257,9 +257,9 @@ These are laws of classical two-valued logic. They can be checked by complete tr
 
 Negation must reverse the truth value of the *whole* claim. Adding "not" to one convenient word does not necessarily achieve that.
 
-[**Example 2.6.**]{#example-2.6.} Fix one account. Let $P$ mean "the account is verified" and $Q$ mean "the account has a recorded payment". The claim "It is not the case that the account is both verified and paid" is $\neg(P\land Q)$. De Morgan's law gives $$\neg(P\land Q)\equiv\neg P\lor\neg Q.$$ At least one condition fails; both might fail. Replacing the claim by $\neg P\land\neg Q$ would wrongly insist that both fail. For a verified account without a recorded payment, $P$ is true and $Q$ is false. The original negation is true, but $\neg P\land\neg Q$ is false.
+[**Example 2.6.**]{#example-2.6.} Fix one account. Let $P$ mean "the account is verified" and $Q$ mean "the account has a recorded payment". The claim "It is not the case that the account is verified and has a recorded payment" is $\neg(P\land Q)$. De Morgan's law gives $$\neg(P\land Q)\equiv\neg P\lor\neg Q.$$ At least one condition fails; both might fail. Replacing the claim by $\neg P\land\neg Q$ would wrongly insist that both fail. For a verified account without a recorded payment, $P$ is true and $Q$ is false. The original negation is true, but $\neg P\land\neg Q$ is false.
 
-By comparison, "Neither verified nor paid" means $\neg(P\lor Q)\equiv\neg P\land\neg Q$. Here both conditions must fail.
+By comparison, "The account is unverified and has no recorded payment" means $\neg(P\lor Q)\equiv\neg P\land\neg Q$. Here both conditions must fail.
 
 The two De Morgan laws can also be read directly. An "and" claim fails when at least one component fails. An inclusive "or" claim fails only when both components fail. This reasoning explains why the connective changes when the negation is moved inside.
 

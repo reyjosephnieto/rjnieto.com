@@ -266,7 +266,7 @@ To prove a claim $S$, temporarily assume $\neg S$, while retaining the stated do
 
 The contradiction must follow from justified steps. Being surprised by an answer, or merely failing to find an example, does not establish one. We must identify the incompatible facts.
 
-To prove a conditional $P\to Q$ this way, its negation is $P\land\neg Q$. For a universal conditional, we suppose that there is a permitted counterexample satisfying those two conditions. We do not suppose that every input is a counterexample.
+To prove a conditional $P\to Q$ by contradiction, assume its negation, $P\land\neg Q$. For a universal conditional, we suppose that there is a permitted counterexample satisfying those two conditions. We do not suppose that every input is a counterexample.
 
 [**Example 3.14.**]{#example-3.14.} A greatest integer would be an integer at least as large as every integer. The claim says that no such integer exists.
 
@@ -344,7 +344,7 @@ for a in range(1, 7):
 4 3
 ```
 
-The first pair recovers the counterexample verified above. Each printed pair supplies another one, and any one of them refutes the universal claim. Successful tests alone would not prove a claim about all integers.
+The first pair recovers the counterexample verified above. The remaining three pairs give further counterexamples. Any one of the four refutes the universal claim. Successful tests alone would not prove a claim about all integers.
 ::::
 
 [**Faulty proofs.**]{#faulty-proofs.} The next examples separate the result being claimed from the argument offered for it. Check where each argument starts, what its equations actually establish and which hypotheses it uses.

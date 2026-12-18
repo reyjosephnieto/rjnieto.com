@@ -80,17 +80,15 @@ The same care is needed in AI-assisted coding, including what is often called "v
 
 Our primary textbook is Oscar Levin's *Discrete Mathematics: An Open Introduction*, fourth edition. These lecture notes are the authoritative reference for the course's coverage, notation and conventions. Use Levin for further explanations, examples and practice.
 
-I may make minor revisions as the course progresses to reflect the needs of the discipline. Substantive changes are unlikely.
+I may make minor revisions as we go along, but I do not expect the coverage to change substantially.
 
-The chapters may look long because I have been generous with worked examples. Much of that space explains and applies the same ideas in different situations, showing the steps of the reasoning rather than adding more topics for you to learn.
+The chapters may look long because I have been generous with worked examples. Often, several pages deal with the same idea. I have worked through the steps in some detail so you can follow the argument on your own. Feel free to read ahead and email me if you get stuck. We will also work through the material together in class.
 
-I have included definitions, explanations and worked steps so that you can follow the arguments on your own. You are welcome to study further ahead of the class and email me when a step is unclear. We will still develop the material together in lectures and problem classes.
+I do not expect you to finish every exercise each week. Once you have done the assigned work, use the remaining problems for practice or revision.
 
-The notes contain more examples and exercises than you are likely to need. Beyond the work I assign, they are available for enrichment, revision and further practice; I do not expect you to work through everything each week.
+The short Python illustrations are optional and **non-examinable**. You will not be assessed on writing, reading or running Python code. The code, explanations and output appear in boxes headed *Python (non-examinable)*. In the PDF, the heading repeats if a box continues onto another page. You can skip these boxes without missing any steps in the mathematical discussion. The mathematics they illustrate remains examinable unless separately marked otherwise. Each illustration includes its input, output and the syntax needed to follow it, so no prior knowledge of Python is assumed. You can trace the steps on paper or run them independently using Python 3.
 
-The short Python illustrations are optional and **non-examinable**. You will not be assessed on writing, reading or running Python code. All Python-specific explanations, code and output are contained in boxes headed *Python (non-examinable)*; the label is repeated if a box continues onto another page. You can skip these boxes without missing any steps in the mathematical discussion. The mathematics they illustrate remains examinable unless separately marked otherwise. Each illustration includes its input, output and the syntax needed to follow it, so no prior knowledge of Python is assumed. You can trace the steps on paper or run them independently using Python 3.
-
-Working through varied problems and understanding why your solutions work help you recognise familiar patterns and decide how to proceed with less hesitation. This can improve your speed in time-limited examinations and other situations where you need to work efficiently. With this kind of practice, your mathematical reasoning can become increasingly instinctive, rather than depending only on memorised steps.
+Suppose you have just solved a problem. Would your solution still work if I changed one of the assumptions? If you can tell me which step would fail and why, you will have a much easier time recognising the same problem in a different guise. With enough practice, much of this becomes instinctive. That saves time in an examination.
 
 ## Course outline {#course-outline .unnumbered}
 

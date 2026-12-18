@@ -55,7 +55,7 @@ body-classes: home-research-page
 ::: {.home-intro-role}
 I serve as Assistant Secretary in the Office of the Cabinet Secretary, under the
 Office of the President of the Philippines. I use statistics and machine
-learning to help locate and analyse information for public policy.
+learning to find and analyse evidence for public policy.
 :::
 
 ::: {.home-intro-photo}
@@ -65,7 +65,7 @@ learning to help locate and analyse information for public policy.
 ::: {.home-intro-copy}
 [**Education.**]{#education} I read Mathematics at the [University of
 Bristol](https://www.bristol.ac.uk/study/undergraduate/2027/maths/bsc-mathematics/){target="_blank" rel="noopener"},
-with modules built around computational methods for artificial intelligence
+where I focused on computational methods for artificial intelligence
 and machine learning.
 I am now reading [Artificial
 Intelligence](https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc){target="_blank" rel="noopener"}
@@ -85,24 +85,24 @@ and public policy.
 Campus. I previously taught *Mathematics in the Modern World*
 and *Living in the IT Era* at the
 [San Rafael](https://bulsu.edu.ph/academics/campus/San%20Rafael){target="_blank" rel="noopener"}
-Campus, and was a teaching assistant for *Mathematical Programming* at the
+Campus. I was also a teaching assistant for *Mathematical Programming* at the
 [University of Bristol School of Mathematics](https://www.bristol.ac.uk/maths/){target="_blank" rel="noopener"}.
 
-[**Writing.**]{#writing} I write [*Calculated*](calculated/index.qmd), a weekly Saturday column for the
-*Manila Bulletin*. I focus on technology and technology policy, particularly
-emerging technologies such as artificial intelligence.
+[**Writing.**]{#writing} My column, [*Calculated*](calculated/index.qmd), appears
+in the *Manila Bulletin* every Saturday. I write mostly about technology
+and public policy, particularly the questions raised by AI.
 
-[**Hobby.**]{#hobby} My [current imaging project](research/index.qmd) combines machine learning
-with topological data analysis to study how image-analysis methods respond when
-images are rotated, resized, poorly exposed, or degraded by sensor noise, and
-whether those response patterns can help identify acquisition problems. The work
-continues my University of Bristol dissertation,
-*Computational Stability of Cubical Homology*; the
-[thesis](https://github.com/reyjosephnieto/ph/blob/main/Nieto_TDA_Public_20260430.pdf){target="_blank" rel="noopener"}
-and [Python implementation](https://github.com/reyjosephnieto/ph){target="_blank" rel="noopener"}
-are publicly available.
+[**Hobby.**]{#hobby} In my Bristol dissertation,
+[*Computational Stability of Cubical Homology*](https://github.com/reyjosephnieto/ph/blob/main/Nieto_TDA_Public_20260430.pdf){target="_blank" rel="noopener"},
+I combined machine learning with topological data analysis. When I rotated
+photographs of the retina by just three degrees, one of my classifiers did
+little better than chance. That left me with a [question I am still working on](research/index.qmd).
+Can the way a classifier fails tell me what went wrong with the photograph?
+The [Python code](https://github.com/reyjosephnieto/ph){target="_blank" rel="noopener"}
+is on GitHub.
 
-[**Earlier work.**]{#earlier-work} My experience spans technical writing, journalism, national broadcasting,
-public affairs, government communications, and programme delivery. Further
-details are available in my [CV](cv/index.qmd) and on
+[**Earlier work.**]{#earlier-work} I have written technical proposals, reported
+on government and community affairs, hosted radio and television programmes
+and worked in government communications. I also helped organise deliveries of
+protective equipment to hospitals. See my [CV](cv/index.qmd) or
 [LinkedIn](https://www.linkedin.com/in/rjosephnieto/){target="_blank" rel="noopener"}.

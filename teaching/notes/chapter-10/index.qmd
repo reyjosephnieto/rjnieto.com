@@ -186,7 +186,7 @@ print(selections)
 [('a', 'b'), ('a', 'c'), ('a', 'd'), ('b', 'c'), ('b', 'd'), ('c', 'd')]
 ```
 
-The parenthesised pairs are Python's representations of the selections: the tool lists each selected pair once, using the input order. That display order does not give the mathematical subset an order. In contrast, `orders` contains both `(’a’, ’b’)` and `(’b’, ’a’)`. The four input records are distinct, as required by our counting argument.
+The parenthesised pairs are Python's representations of the selections: the tool lists each selected pair once, using the input order. That display order does not give the mathematical subset an order. In contrast, `orders` contains both `('a', 'b')` and `('b', 'a')`. The four input records are distinct, as required by our counting argument.
 ::::
 
 :::: {.ds-box .ds-definition}

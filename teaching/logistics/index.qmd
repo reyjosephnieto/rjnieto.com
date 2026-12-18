@@ -17,17 +17,17 @@ body-classes: discrete-course-page
 
 ## Course information {#logistics}
 
-**IT 104** · 2nd Semester, A.Y. ’26 – ’27
+**IT 104** · Second semester, academic year 2026–27
 
 - **Instructor:** Rey Joseph Nieto.
 - **Email:** reyjoseph [dot] nieto [at] bulsu [dot] edu [dot] ph
 - **Last day to drop subjects:** 22 January 2027.
-- **Assumed background:** completion of, or familiarity with, *Mathematics
-  in the Modern World* (MMW).
+- **Background:** I assume you have taken *Mathematics in the Modern World*
+  (MMW) or are familiar with its content.
 
 ### No-class Saturdays {#no-class-saturdays}
 
-- **21 November 2026:** no face-to-face class; Chapter 1 is assigned for self-study.
+- **21 November 2026:** no face-to-face class. I assigned Chapter 1 for self-study.
 - **26 December 2026:** Christmas break.
 - **2 January 2027:** New Year break.
 - **23 January 2027:** First Philippine Republic anniversary (assumed holiday).
@@ -36,17 +36,17 @@ body-classes: discrete-course-page
 
 ## Class format {#class-format}
 
-- I have planned twelve self-contained chapters across thirteen teaching
-  weeks, including the opening self-study week, to allow for class
-  suspensions and catch-up work. Chapter numbers match the numbered
-  teaching weeks.
+- We have twelve chapters and thirteen teaching weeks, including the
+  first week of self-study. Chapter 1 corresponds to Week 1, Chapter 2
+  to Week 2, and so on. The extra week gives us some room to catch up
+  if classes are suspended.
 - If we stay on schedule, we may also discuss introductory automata theory
   and mathematical ways of describing computer programs and their behaviour.
-- The notes include **Python coding examples**, all **non-examinable**,
-  with their code, explanations and output contained in separate labelled boxes.
-- There are no coding assignments; pseudocode may be used.
+- The **Python examples are non-examinable**. You will find the code,
+  explanations and output in labelled boxes.
+- There are no coding assignments. We may use pseudocode.
 
-**Saturday Meeting Timetable**
+**Saturday timetable**
 
 - **90 minutes:** lecture.
 - **30 minutes:** break.
@@ -57,14 +57,15 @@ body-classes: discrete-course-page
 
 **Preparation and participation**
 
-- **Read the assigned chapter before class** and attempt the previous
-  chapter's problems. You need not have mastered the material; identify
-  where you need help. Questions will draw on the reading, with guidance
-  as needed.
-- **Recitation** is graded at every meeting on the quality of your
-  reasoning, rather than how often you speak. There are no traditional quizzes.
-- **Consultations:** I am available after class; if nobody approaches
-  within five minutes of dismissal, I will leave. You may also email questions.
+- **Read the assigned chapter before class** and try the previous
+  chapter's problems. I will ask questions about the reading and help
+  you work through them. I do not expect you to understand everything
+  on the first reading. Come prepared to tell me where you got stuck.
+- I grade **recitation** at every meeting. What counts is how well you
+  explain your reasoning. Speaking more often does not in itself earn
+  you a higher mark. There are no traditional quizzes.
+- **Consultations:** I am available after class. If nobody approaches me
+  within five minutes of dismissal, I will leave. You may also email me.
 
 ## Assessment {#assessment}
 
@@ -81,9 +82,9 @@ body-classes: discrete-course-page
 
 :::
 
-- Problem-set scores are converted to percentages. The lowest is dropped;
-  the remaining four are averaged, with each retained set accounting for
-  **12.5%** of the course mark.
+- I convert your five problem-set scores to percentages, drop the lowest
+  and average the remaining four. Each of the four counts for **12.5%**
+  of your course mark.
 - Term examinations use **zero-based grading**.
 - The minimum passing percentage is **75%**, equivalent to **3.00**
   ([Student Manual, Part II, Section K](https://drive.google.com/file/d/1ew8hDsW_anZjLsZJKI3rEKAnhT1K4OTd/view)).
@@ -104,20 +105,20 @@ body-classes: discrete-course-page
 
 :::
 
-### Bonus for Mathematical Corrections {#mathematical-corrections}
+### Bonus for mathematical corrections {#mathematical-corrections}
 
-- Question my reasoning and raise suspected mistakes.
+- If you think I have made a mistake, tell me where my reasoning goes wrong.
 - Each confirmed significant error in the notes or lectures earns **five
   percentage points on one examination mark** (for example, 70% becomes 75%).
-- A significant error affects a claim, calculation or reasoning; harmless
-  typographical errors do not qualify.
+- The error must affect a claim, a calculation or a step in the argument.
+  Harmless typographical errors do not qualify.
 - I will choose the examination and redirect any credit above 100% to
   other components in whichever way benefits you most.
 - Raw marks and bonus adjustments are recorded separately.
 
 ### Final examination exemption {#final-examination-exemption}
 
-To qualify:
+You must meet all three conditions.
 
 - **Pre-final standing:** 1.50 or better.
 - **Coursework:** all course requirements completed.
@@ -127,7 +128,7 @@ To qualify:
 The academic conditions follow the
 [Student Manual, Part II, Section J.5](https://drive.google.com/file/d/1ew8hDsW_anZjLsZJKI3rEKAnhT1K4OTd/view).
 
-Let $P$ be your best-four problem-set average, $A$ your attendance score,
+Let $P$ be the average of your four highest problem-set percentages, $A$ your attendance score,
 $R$ your recitation score and $M$ your midterm score, all percentages after
 any bonus credit. Your pre-final percentage is
 
@@ -137,14 +138,12 @@ $$
 
 - Convert $S$ using the University's grading scale to obtain your pre-final
   standing.
-- **If exempt and not taking the final:** I will record the exemption and
-  use $S$ as the placeholder for its 15% component, preserving your pre-final
-  percentage and grade.
-- **If exempt and choosing to take the final:** You waive the exemption.
-  I will record your actual examination score, including any bonus credit,
-  and use it at the usual 15% weight to calculate your course grade, as for
-  a student without an exemption. Your final course grade may be better or
-  worse than your pre-final standing.
+- **If you take the exemption**, I will record it and use $S$ for the 15%
+  normally assigned to the final. Your percentage and grade stay the same.
+- **If you qualify but choose to sit the final**, you waive the exemption.
+  Your actual mark, including any bonus credit, counts for 15% of your
+  course grade. Your final grade may be higher or lower than your
+  pre-final standing.
 
 ## Problem sets {#problem-sheets}
 
@@ -161,10 +160,11 @@ $$
 
 - You may use AI for revision, but not to solve assigned problem sets.
 - Examinations and recitations require independent answers without AI.
-- I may ask you to explain your submitted solution in person: your approach,
-  notation and reasons for particular steps.
-- These discussions will not include unrelated or trick questions, or
-  require a different solution.
+- I may ask you to explain your solution in person. I might ask why you
+  chose a particular approach, what a symbol means or how one line follows
+  from the previous one.
+- I will stick to the work you submitted. I will not ask trick questions
+  or require a different solution.
 - If you cannot give even a basic account of your own reasoning, the
   problem set receives **zero**.
 
@@ -178,45 +178,45 @@ and the
 
 **Devices and notes**
 
-- Phones and other personal electronic devices must be switched off and
-  put away, including when consulting notes.
+- Keep phones and other personal electronic devices switched off and
+  put away, even when you consult your notes.
 - If you have a device out or in use, you will be marked absent for that class.
 - Approved accessibility arrangements and university-required exceptions
   take precedence.
-- Use printed notes or, preferably, your own handwritten notes; bring
-  paper and a pen or pencil.
+- You may use printed notes, although I prefer your own handwritten notes.
+  Bring paper and a pen or pencil.
 
 **Participation and conduct**
 
-- Difficulty understanding is not a reason for exclusion; ask for help.
-- A clear and persistent unwillingness to engage will lead to being asked
-  to step outside and return when ready to participate.
+- If you are having trouble following an argument, ask me to go over it
+  again. I will never ask you to leave for finding the mathematics difficult.
+- If you consistently show that you are unwilling to take part, I will ask you to step outside
+  and return when you are ready to participate.
 - Disruptive behaviour will be addressed under university disciplinary
   procedures. Participation marks follow the approved assessment criteria.
 
 **Attendance and punctuality**
 
-- Attend regularly. Arrival **15 minutes** after the start is recorded as
-  tardy; arrival **20 minutes** after the start is recorded as absent.
-- Being marked absent does not prevent attendance at the lesson.
+- If you arrive **15 minutes** late, I will mark you tardy. If you arrive
+  **20 minutes** late, I will mark you absent. You may still attend the class.
 - Before midterms, unexcused absences exceeding **20% of required semester
   contact hours** trigger automatic dropping, recorded as **FDA (failure due
   to absences) or UD (unofficially dropped)**.
 - The absence total does not reset after midterms. These classifications
   are distinct from a numerical grade of 5.0.
-- If absent, read the missed notes and attempt the problems before the
-  next class; seek help promptly if needed.
+- If you miss a class, read the chapter and attempt the problems before
+  the next meeting. Ask for help as soon as you need it.
 
 **Excused absences**
 
-Recognised grounds:
+The University recognises the following grounds for an excused absence.
 
 - Official university representation in curricular, co-curricular or
   extracurricular activities.
 - Illness certified by your attending doctor or the University physician.
 - *Force majeure*: unavoidable extraordinary events beyond your control.
 
-Other absence rules:
+**Documentation and limits**
 
 - Weddings, parties and similar personal commitments do not qualify.
 - Notify me promptly with supporting documentation and arrange to complete
@@ -226,10 +226,11 @@ Other absence rules:
 **Missed examinations**
 
 - For an excused absence, contact me promptly with supporting documentation.
-- Special examinations require the instructor's recommendation and unit
-  head's approval under the manual's Section J.
+- Under Section J of the manual, a special examination requires my
+  recommendation and the unit head's approval.
 - The final is **not automatically double-weighted**.
-- An unexcused missed examination receives **zero**, subject to university rules.
+- If you miss an examination without an accepted excuse, you receive
+  **zero**, subject to university rules.
 
 **Marks and concerns**
 
@@ -248,21 +249,24 @@ Other absence rules:
 
 **Proofwriting and abstraction**
 
-- This is a **proof-based course**.
-- The aim is to reason precisely about objects, assumptions and relationships,
-  as you would with code modules, interfaces and network configurations.
-- You will practise explaining why a method works, justifying a claim and
-  finding counterexamples.
+This is a **proof-based course**. Suppose you replace one module in a
+program. Its replacement accepts the same inputs and returns the same
+type of output. Is that enough to guarantee that the rest of the program
+will still work?
+
+I will ask you to say exactly what you are assuming and what follows
+from those assumptions. Sometimes the quickest way to settle a question
+is to give one example in which the proposed rule fails.
 
 ## About me {#about-me}
 
 - **Education:** first-class BSc in Mathematics, University of Bristol, England (2026).
-- **Postgraduate study:** studying towards the [MSc in Artificial Intelligence](https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc) at the University of Leeds and the [MSc in Science, Technology, Engineering and Public Policy (STEaPP)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc) at University College London (UCL).
-- **Teaching:** previously taught Mathematics in the Modern World and Living
-  in the IT Era at BulSU San Rafael; formerly a teaching assistant for
-  Mathematical Programming at Bristol.
-- **Work:** Assistant Secretary at the Office of the Cabinet Secretary,
-  Office of the President, working on policy analytics during weekdays.
+- **Postgraduate study:** I am working towards the [MSc in Artificial Intelligence](https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc) at the University of Leeds and the [MSc in Science, Technology, Engineering and Public Policy (STEaPP)](https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc) at University College London (UCL).
+- **Teaching:** I previously taught *Mathematics in the Modern World* and
+  *Living in the IT Era* at BulSU San Rafael. I was also a teaching assistant
+  for *Mathematical Programming* at Bristol.
+- **Work:** On weekdays, I work on policy analysis as Assistant Secretary
+  in the Office of the Cabinet Secretary, Office of the President.
 - **Interests:** AI alignment, mechanistic interpretability, network science,
   combinatorics and algebraic topology, with applications in healthcare,
   industry and public policy.

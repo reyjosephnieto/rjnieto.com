@@ -78,7 +78,7 @@ The Cartesian product lists all allowed ordered pairs; the relation selects the 
 
 [**Example 7.1.**]{#ch7:permissions} Let $A=\{\text{Alice},\text{Bob},\text{Charlie}\}$ be a set of users, and let $B=\{p,q\}$ be a set of folders. Define $R$ by $$R=\{(\text{Alice},p),(\text{Alice},q),(\text{Bob},p)\}.$$ The pair $(\text{Alice},q)$ means that Alice can access folder $q$. It does not mean that $q$ can access Alice. The six possible user--folder pairs belong to $A\times B$; only three belong to $R$.
 
-The same data can be recorded in a table. A entry means that the row element is related to the column element.
+The same data can be recorded in a table. A `T` entry means that the row element is related to the column element.
 
 ::: ds-table
     User         Folder $p$            Folder $q$

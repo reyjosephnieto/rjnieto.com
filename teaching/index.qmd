@@ -18,11 +18,11 @@ body-classes: discrete-course-page
 
 ::: {#announcements .callout-important title="Announcements"}
 
-**Problem Sheet 1** covers Chapters 1 and 2. The revised deadline for handwritten solutions to **Questions 16–20** is **Saturday, 19 December 2026**.
+**Problem Sheet 1 is due on Saturday, 19 December 2026.** The sheet covers Chapters 1 and 2. Submit handwritten solutions to **Questions 16–20 only**.
 
 [Download Problem Sheet 1 (PDF)](bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf){.btn .btn-primary .btn-sm}
 
-Solution guides for the exercises in **Chapters 1–3** are available alongside the [lecture notes](#course-outline).
+You can download the exercise solutions for **Chapters 1–3** alongside the [lecture notes](#course-outline).
 
 :::
 
@@ -351,7 +351,7 @@ Solution guides for the exercises in **Chapters 1–3** are available alongside 
 
 ::: {.discrete-book-details}
 
-**Entire book** · Updated 25 November 2026 · 200 pages
+**Entire book** · Updated 19 December 2026 · 200 pages
 [Download PDF](bulsu/discrete-math/lecture-notes/Nieto_DS.pdf){.discrete-chapter-pdf .btn .btn-primary .btn-sm aria-label="Download the entire Discrete Mathematics book (PDF)"}
 
 :::

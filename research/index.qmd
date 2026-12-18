@@ -13,134 +13,123 @@ toc: true
 toc-depth: 2
 ---
 
-My independent work in retinal imaging grew out of my mathematics dissertation
-at the University of Bristol, which combined machine learning with topological
-data analysis. When I rotated retinal photographs by just three degrees in
-software, the accuracy of a classifier using topological measurements fell to
-about 55%, close to chance in that experiment. I wanted to know whether the
-pattern of failures could help identify what had gone wrong when an image was
-captured or processed.
+For my mathematics dissertation at the University of Bristol, I used
+machine learning to distinguish retinal photographs showing diabetic
+retinopathy from those labelled normal. I trained two classifiers on the
+same photographs. One used topological measurements and the other used
+measures of shape.
 
-My wider interests include AI alignment, mechanistic interpretability, network
-science, combinatorics and algebraic topology, with applications in healthcare,
-industry and public policy.
+On the original photographs, the first classifier got 86.7% right and
+the second 70.7%. I then rotated the test photographs by just three
+degrees in software. The first classifier's accuracy fell to about 55%,
+while the second still managed about 68%.
+
+Half the photographs were labelled normal. I could have scored 50%
+simply by giving the same answer every time.
 
 ## Retinal imaging and diabetic retinopathy
 
-My interest in retinal imaging has a personal origin in an experience with
-diabetic retinopathy. It led me to take a particular interest in the reliability
-of retinal-image analysis.
+I chose retinal photographs for a personal reason. My experience with
+diabetic retinopathy had made me particularly interested in how reliably
+these images could be interpreted.
 
 ::: {#fig-dr-visual-field}
 ![](../assets/images/research/diabetic-retinopathy-visual-field.webp){fig-alt="Two illustrated views of the same children playing football in a park, as if seen by a parent. The first is clear. The second is blurred and partly obscured by soft dark patches and floaters to suggest one possible experience of sight loss associated with advanced diabetic retinopathy." width=1536 height=1024 style="width:100%"}
 
-An ordinary moment as children grow up. The second view represents one possible experience of sight loss associated with advanced diabetic retinopathy. The condition usually has no noticeable symptoms at first, and its later effects on vision vary. This is an explanatory illustration, not a clinical simulation. See the [NHS overview of diabetic retinopathy](https://www.nhs.uk/conditions/diabetic-retinopathy/){target="_blank" rel="noopener"}.
+The second view illustrates how advanced diabetic retinopathy might affect a parent watching the children play football. The condition usually causes no symptoms at first, and its effects vary. This illustration is only an approximation. See the [NHS overview of diabetic retinopathy](https://www.nhs.uk/conditions/diabetic-retinopathy/){target="_blank" rel="noopener"}.
 :::
 
-The NHS Diabetic Eye Screening Programme offers a practical setting for this
-question. Fundus photographs are assessed against defined
-[feature-based criteria](https://www.gov.uk/government/publications/diabetic-eye-screening-retinal-image-grading-criteria){target="_blank" rel="noopener"}
-within a structured
-[grading and referral pathway](https://www.gov.uk/government/publications/diabetic-eye-screening-pathway-requirements-specification/diabetic-eye-screening-pathway-requirements-specification){target="_blank" rel="noopener"}.
-Trained graders inspect the images, uncertain or referable findings receive
-further review, and people who may need treatment are referred for clinical
-assessment.
+In England, trained graders in the NHS Diabetic Eye Screening Programme
+examine photographs of the back of the eye, known as fundus photographs.
+They look for [specific features](https://www.gov.uk/government/publications/diabetic-eye-screening-retinal-image-grading-criteria){target="_blank" rel="noopener"}
+that help determine whether a person needs
+[further assessment](https://www.gov.uk/government/publications/diabetic-eye-screening-pathway-requirements-specification/diabetic-eye-screening-pathway-requirements-specification){target="_blank" rel="noopener"}.
 
 ::: {#fig-retinal-motivation}
 ![](../assets/images/research/fives-214d-blobs-loops.webp){fig-alt="A colour retinal fundus photograph with two boxed regions enlarged alongside it. One enlargement marks a red lesion as a connected blob; the other marks several loops in the retinal vasculature." width=900 height=439 style="width:92%" loading="lazy" decoding="async"}
 
-A diabetic-retinopathy fundus image, annotated for my thesis to enlarge a connected lesion and examples of vascular loops. Source: image `214_D` from the [FIVES fundus-image dataset](https://doi.org/10.1038/s41597-022-01564-3){target="_blank" rel="noopener"}; reused and adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank" rel="noopener"}.
+For my thesis, I enlarged two parts of this photograph to show a lesion and several loops in the retinal blood vessels. I adapted image `214_D` from the [FIVES dataset](https://doi.org/10.1038/s41597-022-01564-3){target="_blank" rel="noopener"} under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank" rel="noopener"}.
 :::
 
-As the number of people requiring screening grows, so does the grading
-workload. Expanding trained grading capacity also takes time. The UK National
-Screening Committee recently
-[consulted on automated retinal-image analysis](https://nationalscreening.blog.gov.uk/2026/05/11/uk-nsc-consults-on-use-of-artificial-intelligence-in-the-diabetic-eye-screening-programme/){target="_blank" rel="noopener"}
-as a possible way to triage images before human grading. At the time of the
-consultation, it did not recommend introducing automated grading into the
-programme. A
-conservative role for such systems is to support trained graders and clinical
-teams by handling suitable routine images and flagging abnormal, uncertain, or
-ungradable cases for human review. The research question is what mathematical
-and technical assurances would be needed before that assistance could be
-trusted at screening scale.
+In May 2026, the UK National Screening Committee
+[opened a consultation on automated grading](https://nationalscreening.blog.gov.uk/2026/05/11/uk-nsc-consults-on-use-of-artificial-intelligence-in-the-diabetic-eye-screening-programme/){target="_blank" rel="noopener"}.
+At the time, the committee had yet to recommend its use in the programme.
 
-The same concern with reliability has a second practical direction: more
-informative quality checks and fault investigation in medical or industrial
-imaging systems. Some faults might eventually be assessed remotely before a
-specialist travels onsite. This is a direction for the research, not a
-capability of the present work.
+Suppose a computer did the first round of grading and passed doubtful
+cases on to a human grader. How reliably could it recognise a photograph
+too poor to grade in the first place?
 
 ### How the project changed direction
 
-My original intention was to produce a topology-informed classifier for
-diabetic retinopathy. Classifiers of this kind already existed, but reproducing
-and extending established work would still have been a useful objective for a
+I originally set out to use topology to classify photographs of eyes with
+and without diabetic retinopathy. Others had already done this, but
+reproducing and extending their work seemed a reasonable ambition for a
 four-month undergraduate project.
 
-I trained regularised logistic regression classifiers on topological and
-geometric features extracted from unaltered retinal images, using Python and
-scikit-learn. I then tested the models on degraded versions of held-out images
-without retraining, using changes in accuracy to measure the robustness of each
-feature set.
+Both classifiers used regularised logistic regression, implemented in
+Python with scikit-learn. I divided the 400 photographs into five groups
+of 80. Each group took its turn as the test set while I trained the
+classifiers on the other four. For each test, I used the original and
+altered versions of the same 80 photographs without retraining either
+classifier.
 
-In the ablation tests I introduced one form of degradation at a time.
-The rotation test made me question how useful the classifier would be if a
-slight change in the subject's head alignment could cause it to fail.
-The topological vectors were highly sensitive to rotation and
-other mechanical changes that required the image to be resampled.
-Interpolation on the pixel grid could create or destroy topological features
-even when the underlying subject had changed very little. My
+I changed one thing at a time, and the result of the rotation test
+bothered me. How useful would a classifier be if a slight tilt of the
+patient's head could throw it off?
+
+In my experiment, of course, nobody had moved. Only the image had rotated.
+To do that, the software had to work out what value to assign to each
+pixel on the new grid. This interpolation could break a loop in the
+digital image of a blood vessel or create one where none had been
+visible. In my
 [undergraduate thesis](https://github.com/reyjosephnieto/ph/blob/main/Nieto_TDA_Public_20260430.pdf){target="_blank" rel="noopener"}
-described this behaviour as *grid shattering*.
+I called this *grid shattering*.
 
 ::: {#fig-grid-shattering}
 ![](../assets/images/research/grid-shattering-abstract.webp){fig-alt="Four-panel schematic of a continuous retinal vascular loop and its sampled pixel representation. When aligned, the sampled pixels retain an intact loop. After a slight rotation and resampling, the same underlying vascular structure becomes fragmented on the pixel grid." width=1254 height=1254 style="width:100%" loading="lazy" decoding="async"}
 
-A schematic DR-related vascular loop used to illustrate grid shattering. Above, alignment with the sampling grid preserves one cubical loop. Below, a small rotation followed by resampling fragments the pixel representation and destroys the detected loop, even though the underlying continuous vascular structure has not changed.
+The same loop before and after rotation. In the top row, the sampled pixels form a loop. In the bottom row, resampling leaves gaps. The vessel itself has not changed.
 :::
 
-Once the ablation tests exposed this limitation, the project changed direction.
-Instead of treating the result as an inconvenience to the proposed classifier,
-I made it part of the research question and asked whether the contrasting
-failure behaviour could itself be useful.
+When I varied the exposure or reduced the number of intensity levels
+in the image, the topological classifier held up comparatively well.
+It was still sensitive to some forms of noise. The geometric classifier,
+which used log-transformed measures of shape called Hu moments,
+generally tolerated rotation better but was more sensitive to changes
+in intensity.
 
-In my thesis experiments, the same topological summaries were comparatively
-robust under several photometric changes, including exposure drift and
-quantisation, although not under every form of noise. Log-transformed Hu
-moments, which are geometric descriptors based on an image's overall shape,
-showed a broadly reverse profile: they were comparatively strong under
-mechanical transformations but weaker under changes in intensity. These
-contrasting classifier responses allowed me to treat the two feature sets as
-complementary, or “orthogonal”, controls.
+If I knew which classifier had lost accuracy, could I work backwards
+and tell what I had done to the photographs?
 
-I organised their contrasting failure profiles into what I called the
-Differential Failure Matrix. It was designed to test whether signatures
-associated with alignment and resampling could be distinguished from signatures
-associated with radiometric degradation. The project used the classifiers as
-probes for a coarse fault-isolation heuristic, treating an apparent weakness of
-the cubical-persistence pipeline as a possible signal of acquisition problems.
-The code and supporting material are available in the project's
+I called the resulting table the *Differential Failure Matrix*. It gave
+me a rough way of distinguishing problems with alignment and resampling
+from changes in intensity. The code and supporting material are in the
 [GitHub repository](https://github.com/reyjosephnieto/ph){target="_blank" rel="noopener"}.
 
 ### Questions left by the dissertation
 
-The thesis was completed over four months. That was enough to establish and
-test the framework, but not to exhaust the questions it raised. The
-decomposition was descriptive and produced a suggestive empirical pattern, but
-it was mathematically coarse: its stability bound was conservative, and the
-final fault-isolation stage necessarily relied in part on empirical thresholds
-and heuristics. Time did not permit a deeper investigation of those mechanisms.
+I knew which photographs showed diabetic retinopathy, so I could measure
+how often each classifier was right. With a new photograph, that is
+precisely what I would be trying to find out. An error rate over a set
+of labelled photographs cannot, on its own, tell me whether to trust a
+particular result.
 
-My experiments were confined to retinal images. Clinical use would require
-validation for the intended setting, including evidence of when the method
-fails. Similar acquisition problems arise in industrial inspection, where I
-have yet to test the approach.
+There was also the question of how large a drop in accuracy should
+count as evidence of a fault. The mathematical bound I derived was
+conservative, so I chose the thresholds partly on the strength of the
+experimental results.
+
+Any clinical use would require separate validation. I am also interested
+in whether similar checks could help an engineer identify an imaging
+fault remotely before travelling to a factory. I have yet to test the
+idea in industrial inspection.
 
 ## Current focus
 
 I am using topology, mathematical analysis, probability and statistical
-machine learning to understand why the two image descriptors respond
-differently to rotation and changes in exposure. Can the thresholds I chose
-in those experiments to tell the two kinds of degradation apart be justified
-mathematically?
+machine learning to understand why the two sets of measurements respond
+so differently to rotation and changes in exposure. I would like to know
+how far I can justify those thresholds mathematically.
+
+My other interests include AI alignment, mechanistic interpretability,
+network science, combinatorics and algebraic topology.

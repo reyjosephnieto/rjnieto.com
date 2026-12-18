@@ -159,7 +159,7 @@ The set $h^{-1}(\{\text{Printer 1}\})=\{\text{Alice},\text{Bob}\}$ remains meani
 
 ## 12.3 Full binary trees {#ch12:trees}
 
-Recall that, in a rooted tree, a leaf has no children and an internal vertex has at least one child. A full binary tree has exactly two children at every internal vertex. Its one-vertex tree has one leaf and no internal vertices.
+Recall that, in a rooted tree, a leaf has no children and an internal vertex has at least one child. A full binary tree has exactly two children at every internal vertex. The one-vertex tree has one leaf and no internal vertices.
 
 For the recursive description, distinguish a left child from a right child. This makes our trees **ordered**: swapping different left and right subtrees changes the ordered tree. The counting results below do not depend on that order.
 
@@ -193,7 +193,7 @@ The tree $B$ has two distinct leaves, one in each copy of $\bullet$, and one int
 
 There are three leaves and two internal vertices. The leaves have different depths, but every internal vertex has exactly two children, so $A$ is full binary. The ordered tree $\operatorname{Node}(B,\bullet)$ has the opposite left/right arrangement and the same counts.
 
-[**Example 12.14.**]{#example-12.14.} A root with exactly one leaf child is not in $\mathcal T$. It is not the base object, and the constructor always gives its new root two children. Likewise, a root with three children cannot be obtained.
+[**Example 12.14.**]{#example-12.14.} A tree whose root has exactly one child is outside $\mathcal T$. It is not the base object, and the constructor always gives its new root two children. Likewise, a root with three children cannot be obtained.
 
 An infinite branching tree is also excluded. Every construction allowed here uses finitely many steps. This finiteness will let a recursive evaluation reach base objects rather than continue indefinitely.
 
@@ -327,7 +327,7 @@ In the opening task model, internal vertices record splits and leaves record fin
 
 The constructor permits any pair of trees from $\mathcal T$. Its proof case must therefore allow arbitrary $S,R$ and use the property of each. The two hypotheses need not be numerically identical.
 
-[**Example 12.23.**]{#example-12.23.} Consider the rooted tree with a root and exactly one leaf child. It has one leaf and one internal vertex, so $L=I+1$ would read $1=2$. This does not refute Example [12.20](#ch12:main-proof): the tree is not full binary and is outside $\mathcal T$.
+[**Example 12.23.**]{#example-12.23.} Consider the two-vertex tree consisting of a root and its only child. It has one leaf and one internal vertex, so $L=I+1$ would read $1=2$. This does not refute Example [12.20](#ch12:main-proof): the tree is not full binary and is outside $\mathcal T$.
 
 Its leaf count is still an ordinary count, but our two-child constructor and recursive specification do not describe this input. Changing the family requires changing the rules and checking which conclusions remain valid.
 
@@ -412,15 +412,15 @@ Its leaf count is still an ordinary count, but our two-child constructor and rec
 
     For each drawing, identify its leaves and internal vertices.
 
-12. []{#ch12ex:family label="ch12ex:family"} Which descriptions belong to $\mathcal T$? Justify each answer from the base or constructor rules.
+12. []{#ch12ex:family label="ch12ex:family"} Which of the following trees belong to $\mathcal T$? Justify each answer from the base or constructor rules.
 
     a)  A single rooted vertex.
 
-    b)  A root with exactly one leaf child.
+    b)  A root with exactly one child, which is a leaf.
 
-    c)  A root with two leaf children.
+    c)  A root with exactly two children, both leaves.
 
-    d)  A root with three leaf children.
+    d)  A root with exactly three children, all leaves.
 
     e)  A finite full binary tree whose leaves have different depths.
 
@@ -443,7 +443,7 @@ Its leaf count is still an ordinary count, but our two-child constructor and rec
 
 17. []{#ch12ex:missing-base label="ch12ex:missing-base"} Suppose $F:\mathcal T\to\mathbb{N}$ satisfies $F(\operatorname{Node}(S,R))=F(S)+F(R)$, but no base value is supplied. Choose two different base values and calculate $F(B)$ for $B=\operatorname{Node}(\bullet,\bullet)$. Use the two results to explain the missing information.
 
-18. []{#ch12ex:bad-procedure label="ch12ex:bad-procedure"} A proposed leaf-counting procedure returns $1$ at a leaf, but at $\operatorname{Node}(S,R)$ it returns $$1+\texttt{CountLeaves(S)}+\texttt{CountLeaves(R)}.$$ Assume both recursive calls use this same proposed rule. Translate it into a recursive function $W$, evaluate $W(B)$, and compare with the actual leaf count. Explain which quantity the rule counts.
+18. []{#ch12ex:bad-procedure label="ch12ex:bad-procedure"} A proposed leaf-counting procedure returns $1$ at a leaf, but at $\operatorname{Node}(S,R)$ it returns $$1+\texttt{CountLeaves(S)}+\texttt{CountLeaves(R)}.$$ Assume both recursive calls use this same proposed rule. Translate the procedure into a recursive function $W$. For $B=\operatorname{Node}(\bullet,\bullet)$, evaluate $W(B)$ and compare it with the actual leaf count. Explain which quantity the rule counts.
 
 19. []{#ch12ex:termination label="ch12ex:termination"} In the procedure from Example [12.15](#ch12:procedure), what changes when a call passes to a child subtree? Use the finiteness of the input tree to justify termination. Why would replacing the recursive call on a child by another call on the whole unchanged tree fail to provide this justification?
 

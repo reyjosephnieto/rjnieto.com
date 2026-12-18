@@ -23,11 +23,22 @@
   overflow-wrap: break-word;
 }
 
-/* Only paragraphs with an oversized expression become local scrollers. */
+/* Let a long formula scroll independently of the surrounding sentence. */
 .ds-lecture-notes .ds-wide-expression {
-  max-width: 100%;
+  display: inline-block;
+  max-width: calc(100% - 0.5em); /* Leave space for punctuation. */
+  padding-block: 0.3em;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  vertical-align: middle;
+}
+
+.ds-lecture-notes .ds-wide-expression mjx-container {
+  display: inline-block;
+  width: max-content;
+  white-space: nowrap;
 }
 
 .ds-lecture-notes :is(.ds-box, .ds-definition, .ds-learningoutcomes,

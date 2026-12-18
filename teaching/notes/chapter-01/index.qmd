@@ -107,7 +107,7 @@ Throughout several examples, we will use $$U=\{\text{Alice},\text{Bob},\text{Cha
 
 The inequality $2<n$ excludes $2$, while $n\leq6$ includes $6$. Since $n$ must be a natural number, the permitted values are $3,4,5,6$. Therefore $B=\{3,4,5,6\}$, $2\notin B$ and $6\in B$.
 
-[**Number sets.**]{#number-sets.} We use $\mathbb{N}=\{0,1,2,3,\ldots\}$ for the **natural numbers**. The **integers** include negative whole numbers as well: $$\mathbb{Z}=\{\ldots,-2,-1,0,1,2,\ldots\}.$$ We write $\mathbb{R}$ for the **real numbers**, the numbers represented on the usual number line. In particular, negative integers belong to $\mathbb{Z}$ but not $\mathbb{N}$. Some books start the natural numbers at $1$. In these notes, as in Levin, $0\in\mathbb{N}$. When we need the positive integers, we will say so explicitly.
+[**Number sets.**]{#number-sets.} We use $\mathbb{N}=\{0,1,2,3,\ldots\}$ for the **natural numbers**. The **integers** consist of the natural numbers and their negatives. $$\mathbb{Z}=\{\ldots,-2,-1,0,1,2,\ldots\}.$$ We write $\mathbb{R}$ for the **real numbers**, the numbers represented on the usual number line. In particular, negative integers belong to $\mathbb{Z}$ but not $\mathbb{N}$. Some books start the natural numbers at $1$. In these notes, as in Levin, $0\in\mathbb{N}$. When we need the positive integers, we will say so explicitly.
 
 ## 1.2 Functions {#sec:functions}
 
@@ -161,7 +161,7 @@ A question such as "Which file is accessible?" does not assert an answer. A comm
 
 Suppose $b$ has been defined as the fixed byte count of a particular saved file. The sentence "$b>1000$" has a definite truth value even if we have not inspected the file. Our lack of information does not prevent it from being a statement. The file and the time at which its size is recorded must be fixed; otherwise the intended claim may change.
 
-[**Open sentences.**]{#open-sentences.} Now consider $n+4=12$ without assigning $n$ a value. It is true for $n=8$ and false for $n=3$. We call this an **open sentence**: its truth value depends on an unspecified variable. Substituting a value can turn it into a statement. So can specifying how the claim is to range over its possible inputs, which is the purpose of quantifiers in Section [1.6](#sec:quantifiers).
+[**Open sentences.**]{#open-sentences.} Now consider $n+4=12$ without assigning $n$ a value. It is true for $n=8$ and false for $n=3$. We call this an **open sentence** because we have left $n$ unspecified. Even $n=n$ is open in this context, although every substitution makes it true. We can turn either sentence into a statement by assigning $n$ a value or by specifying how the claim ranges over the possible values of $n$. We use quantifiers for the latter purpose in Section [1.6](#sec:quantifiers).
 
 [**Example 1.4.**]{#example-1.4.} Suppose $n$ ranges over the integers but has not been assigned a value. First identify what each item does; then, if it makes a complete claim, decide whether that claim is true or false where the information allows.
 

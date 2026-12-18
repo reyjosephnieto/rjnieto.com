@@ -355,7 +355,9 @@ img.profile-photo {
   border-bottom: 1px solid var(--rule);
 }
 
-.calculated-entry h3 {
+.calculated-entry h2 {
+  padding-bottom: 0;
+  border-bottom: 0;
   margin: 0 0 0.2rem;
   font-size: 1.35rem;
 }

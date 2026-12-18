@@ -153,6 +153,18 @@ class Chapter:
                 continue
             if name == "qed":
                 out.append(r"\(\square\)"); i = end; continue
+            # In prose Pandoc drops the math-only \text wrapper of \True and \False.
+            if name in {"True", "False"} and s.startswith("{}", end):
+                out.append(r"\texttt{" + name[0] + "}")
+                i = end + 2
+                continue
+            # Preserve literal Python strings. Pandoc smartens quotes in \texttt.
+            if name == "texttt":
+                value, after = group(s, end)
+                if "'" in value and not any(c in value for c in "\\|\n{}"):
+                    out.append(r"\verb|" + value + "|")
+                    i = after
+                    continue
             if name in {"begin", "end"}:
                 env, end = group(s, end)
                 if env == "verbatim" and name == "begin":
@@ -308,6 +320,11 @@ def make_page(number, assets):
             doc["blocks"][i+1:] = [div(following, ["ds-exercises"], attrs=[["style", f"--ds-chapter: '{number}';"]])]
             break
     nodes = list(descendants(doc["blocks"]))
+    inline_code = [node["c"][1] for node in nodes if node["t"] == "Code"]
+    for name in ("True", "False"):
+        assert inline_code.count(name[0]) >= original.count("\\" + name + "{}")
+    for literal_code in re.findall(r"\\texttt\{([^{}\\|\n]*'[^{}\\|\n]*)\}", original):
+        assert literal_code in inline_code, f"Changed inline code: {literal_code}"
     ids = []
     for x in nodes:
         if x["t"] == "Header": ids.append(x["c"][1][0])

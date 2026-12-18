@@ -197,7 +197,7 @@ These notes reserve "path" for the no-repetition convention. A cycle is recorded
 
 [**Example 6.7.**]{#example-6.7.} In the fixed graph $G$, the list $a,b,c,a,c,e$ is a walk of length $5$. Each of its five steps follows an edge, but it is not a path because $a$ and $c$ repeat.
 
-Remove the closed portion $a,b,c,a$ except for one occurrence of $a$. The remaining list is $a,c,e$, a path of length $2$ with the same endpoints. More generally, whenever a walk repeats a vertex, the part between two occurrences can be removed. Repeating this shortening process leaves a path between its endpoints.
+Remove the closed portion $a,b,c,a$ except for one occurrence of $a$. The remaining list is $a,c,e$, a path of length $2$ with the same endpoints. More generally, whenever a walk repeats a vertex, we can keep the first occurrence and remove everything after it up to and including the next occurrence. Repeating this shortening process leaves a path between its endpoints.
 
 [**Example 6.8.**]{#example-6.8.} The list $a,b,d,e,f$ is a path in $G$, of length $4$. The list $a,d,e$ is not even a walk because $\{a,d\}\notin E$. The list $a,b,c,a$ is a cycle of length $3$.
 
@@ -235,7 +235,7 @@ A graph with one vertex and no edges is a tree. Under the degree-one convention,
 
 [**Example 6.12.**]{#ch6:unique-paths} Prove that a graph is a tree if and only if every pair of distinct vertices has exactly one path between them.
 
-*Proof.* First suppose $T$ is a tree. Connectedness provides a path between any two distinct vertices $u,v$. If there were two different paths, follow their common beginning until they first separate. The paths eventually meet again because they both end at $v$. The two branches between a separation and their next meeting give a cycle, contradicting the definition of a tree. Therefore the path is unique.
+*Proof.* First suppose $T$ is a tree. Connectedness provides a path between any two distinct vertices $u,v$. If there were two different paths, follow their common beginning until they first separate. Follow the first path to the next vertex it shares with the second path. Such a vertex exists because both paths end at $v$. Between the point of separation and this vertex, the two branches share no other vertex. Together they form a cycle, contradicting the definition of a tree. Therefore the path is unique.
 
 Conversely, suppose every pair of distinct vertices has exactly one path. The existence of these paths makes the graph connected. If it contained a cycle, choose two adjacent vertices on that cycle. Its edge gives one path between them, while going the other way around the cycle gives another. This contradicts uniqueness. Thus the graph has no cycles and is a tree. $\square$
 
@@ -404,7 +404,7 @@ In a rooted tree, a **leaf** is a vertex with no children. An **internal vertex*
 
 The rooted leaf convention agrees with degree $1$ at a non-root vertex. The root needs separate care: a root of degree $1$ has one child, so is not a rooted leaf. A one-vertex rooted tree has no children, so its root is a leaf despite having degree $0$.
 
-[**Example 6.23.**]{#example-6.23.} Consider the tree on $\{a,b,c,d,e\}$ with edges $\{a,b\},\{a,c\},\{b,d\},\{b,e\}$. Designate $a$ as root, as in the left drawing. The right drawing shows the same edges with root $c$.
+[**Example 6.23.**]{#example-6.23.} Consider the tree on $\{a,b,c,d,e\}$ with edges $\{a,b\},\{a,c\},\{b,d\},\{b,e\}$. Designate $a$ as root, as in the first drawing. The second drawing shows the same edges with root $c$.
 
 ![](/teaching/notes/assets/chapter-06/diagram-05.svg){.ds-note-image fig-alt="A tree rooted at a: a has children b and c, and b has children d and e." loading="lazy" decoding="async"}
 
@@ -428,7 +428,7 @@ With root $a$, the hierarchy is
 
 The rooted leaves are $c,d,e$, while $a,b$ are internal vertices. Both internal vertices have two children, so this is a full binary tree. Its leaves need not all have the same depth.
 
-[**Example 6.24.**]{#example-6.24.} Now use root $c$ in the right drawing. The vertex $c$ has child $a$, $a$ has child $b$, and $b$ has children $d,e$. The depths are $0,1,2,3,3$ for $c,a,b,d,e$, respectively. The rooted leaves are now $d,e$.
+[**Example 6.24.**]{#example-6.24.} Now use root $c$ in the second drawing. The vertex $c$ has child $a$, $a$ has child $b$, and $b$ has children $d,e$. The depths are $0,1,2,3,3$ for $c,a,b,d,e$, respectively. The rooted leaves are now $d,e$.
 
 The vertex $c$ still has graph degree $1$, but it has a child under this rooting. It is not a rooted leaf. The rooted tree is not full binary because $c$ and $a$ each have only one child. No edge or graph degree changed when the root changed.
 
