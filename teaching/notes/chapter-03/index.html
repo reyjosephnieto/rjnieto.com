@@ -446,7 +446,7 @@ n^2&amp;=(2k+1)^2\\
 <p>To prove a claim <span class="math inline">\(S\)</span>, temporarily assume <span class="math inline">\(\neg S\)</span>, while retaining the stated domain and background hypotheses. Deduce incompatible conclusions, such as a statement together with its negation. These show that the temporary assumption is impossible, so <span class="math inline">\(S\)</span> holds.</p>
 </div>
 <p>The contradiction must follow from justified steps. Being surprised by an answer, or merely failing to find an example, does not establish one. We must identify the incompatible facts.</p>
-<p>To prove a conditional <span class="math inline">\(P\to Q\)</span> this way, its negation is <span class="math inline">\(P\land\neg Q\)</span>. For a universal conditional, we suppose that there is a permitted counterexample satisfying those two conditions. We do not suppose that every input is a counterexample.</p>
+<p>To prove a conditional <span class="math inline">\(P\to Q\)</span> by contradiction, assume its negation, <span class="math inline">\(P\land\neg Q\)</span>. For a universal conditional, we suppose that there is a permitted counterexample satisfying those two conditions. We do not suppose that every input is a counterexample.</p>
 <p><span id="example-3.14."><strong>Example&nbsp;3.14.</strong></span> A greatest integer would be an integer at least as large as every integer. The claim says that no such integer exists.</p>
 <p><em>Proof.</em> Suppose, for contradiction, that a greatest integer <span class="math inline">\(g\)</span> exists. The number <span class="math inline">\(g+1\)</span> is an integer because integers are closed under addition. It satisfies <span class="math inline">\(g+1&gt;g\)</span>. However, greatestness would require <span class="math inline">\(g+1\leq g\)</span>. These inequalities cannot both hold. Therefore no greatest integer exists. <span class="math inline">\(\square\)</span></p>
 <p>We did not try a long list of proposed greatest integers. The assumption gave us one candidate <span class="math inline">\(g\)</span>, and the expression <span class="math inline">\(g+1\)</span> defeated that candidate regardless of its value.</p>
@@ -515,7 +515,7 @@ n^2&amp;=(2k+1)^2\\
 3 2
 3 4
 4 3</code></pre>
-<p>The first pair recovers the counterexample verified above. Each printed pair supplies another one, and any one of them refutes the universal claim. Successful tests alone would not prove a claim about all integers.</p>
+<p>The first pair recovers the counterexample verified above. The remaining three pairs give further counterexamples. Any one of the four refutes the universal claim. Successful tests alone would not prove a claim about all integers.</p>
 </div>
 <p><span id="faulty-proofs."><strong>Faulty proofs.</strong></span> The next examples separate the result being claimed from the argument offered for it. Check where each argument starts, what its equations actually establish and which hypotheses it uses.</p>
 <p><span id="example-3.19."><strong>Example&nbsp;3.19.</strong></span> Charlie wants to prove that if <span class="math inline">\(n^2\)</span> is even, then <span class="math inline">\(n\)</span> is even. He writes: “Let <span class="math inline">\(n\)</span> be even. Then <span class="math inline">\(n=2k\)</span>, so <span class="math inline">\(n^2=2(2k^2)\)</span> is even. Therefore the claim is proved.”</p>

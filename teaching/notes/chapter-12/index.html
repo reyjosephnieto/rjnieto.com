@@ -409,7 +409,7 @@ f(f^{-1}(y))=y\quad(y\in Y).\]</span> Surjectivity supplies an input for every <
 </section>
 <section id="ch12:trees" class="level2">
 <h2 class="anchored" data-anchor-id="ch12:trees">12.3 Full binary trees</h2>
-<p>Recall that, in a rooted tree, a leaf has no children and an internal vertex has at least one child. A full binary tree has exactly two children at every internal vertex. Its one-vertex tree has one leaf and no internal vertices.</p>
+<p>Recall that, in a rooted tree, a leaf has no children and an internal vertex has at least one child. A full binary tree has exactly two children at every internal vertex. The one-vertex tree has one leaf and no internal vertices.</p>
 <p>For the recursive description, distinguish a left child from a right child. This makes our trees <strong>ordered</strong>: swapping different left and right subtrees changes the ordered tree. The counting results below do not depend on that order.</p>
 <div class="ds-box ds-definition">
 <div id="definition-12.4-the-family-mathcal-t-of-finite-full-binary-trees" class="ds-box-title">
@@ -430,7 +430,7 @@ f(f^{-1}(y))=y\quad(y\in Y).\]</span> Surjectivity supplies an input for every <
 <p><span id="ch12:unbalanced"><strong>Example&nbsp;12.13.</strong></span> Using <span class="math inline">\(B\)</span> from Example&nbsp;<a href="#ch12:small-trees">12.12</a>, form <span class="math inline">\(A=\operatorname{Node}(\bullet,B)\)</span>. Its left subtree is a single leaf and its right subtree contains a branch.</p>
 <p><img src="../../../teaching/notes/assets/chapter-12/diagram-03.svg" class="ds-note-image img-fluid" loading="lazy" decoding="async" alt="Tree A equals Node of a leaf and B: a left leaf and a right internal vertex with two leaf children."></p>
 <p>There are three leaves and two internal vertices. The leaves have different depths, but every internal vertex has exactly two children, so <span class="math inline">\(A\)</span> is full binary. The ordered tree <span class="math inline">\(\operatorname{Node}(B,\bullet)\)</span> has the opposite left/right arrangement and the same counts.</p>
-<p><span id="example-12.14."><strong>Example&nbsp;12.14.</strong></span> A root with exactly one leaf child is not in <span class="math inline">\(\mathcal T\)</span>. It is not the base object, and the constructor always gives its new root two children. Likewise, a root with three children cannot be obtained.</p>
+<p><span id="example-12.14."><strong>Example&nbsp;12.14.</strong></span> A tree whose root has exactly one child is outside <span class="math inline">\(\mathcal T\)</span>. It is not the base object, and the constructor always gives its new root two children. Likewise, a root with three children cannot be obtained.</p>
 <p>An infinite branching tree is also excluded. Every construction allowed here uses finitely many steps. This finiteness will let a recursive evaluation reach base objects rather than continue indefinitely.</p>
 </section>
 <section id="ch12:recursive-functions" class="level2">
@@ -524,7 +524,7 @@ L(\operatorname{Node}(S,R))
 <p>In the opening task model, internal vertices record splits and leaves record finished end tasks. There is therefore one more finished end task than split, provided the execution is finite and each split creates exactly two child tasks.</p>
 <p><span id="example-12.22."><strong>Example&nbsp;12.22.</strong></span> A proposed proof handles the base case and then checks only <span class="math inline">\(\operatorname{Node}(S,S)\)</span>. That does not establish the claim for <span class="math inline">\(\operatorname{Node}(S,R)\)</span> when <span class="math inline">\(S\)</span> and <span class="math inline">\(R\)</span> differ. For example, <span class="math inline">\(A=\operatorname{Node}(\bullet,B)\)</span> has different child shapes.</p>
 <p>The constructor permits any pair of trees from <span class="math inline">\(\mathcal T\)</span>. Its proof case must therefore allow arbitrary <span class="math inline">\(S,R\)</span> and use the property of each. The two hypotheses need not be numerically identical.</p>
-<p><span id="example-12.23."><strong>Example&nbsp;12.23.</strong></span> Consider the rooted tree with a root and exactly one leaf child. It has one leaf and one internal vertex, so <span class="math inline">\(L=I+1\)</span> would read <span class="math inline">\(1=2\)</span>. This does not refute Example&nbsp;<a href="#ch12:main-proof">12.20</a>: the tree is not full binary and is outside <span class="math inline">\(\mathcal T\)</span>.</p>
+<p><span id="example-12.23."><strong>Example&nbsp;12.23.</strong></span> Consider the two-vertex tree consisting of a root and its only child. It has one leaf and one internal vertex, so <span class="math inline">\(L=I+1\)</span> would read <span class="math inline">\(1=2\)</span>. This does not refute Example&nbsp;<a href="#ch12:main-proof">12.20</a>: the tree is not full binary and is outside <span class="math inline">\(\mathcal T\)</span>.</p>
 <p>Its leaf count is still an ordinary count, but our two-child constructor and recursive specification do not describe this input. Changing the family requires changing the rules and checking which conclusions remain valid.</p>
 </section>
 <section id="ch12:exercises" class="level2">
@@ -625,12 +625,12 @@ L(\operatorname{Node}(S,R))
 <li><p><span class="math inline">\(\operatorname{Node}(B,B)\)</span>.</p></li>
 </ol>
 <p>For each drawing, identify its leaves and internal vertices.</p></li>
-<li><p><span id="ch12ex:family" data-label="ch12ex:family"></span> Which descriptions belong to <span class="math inline">\(\mathcal T\)</span>? Justify each answer from the base or constructor rules.</p>
+<li><p><span id="ch12ex:family" data-label="ch12ex:family"></span> Which of the following trees belong to <span class="math inline">\(\mathcal T\)</span>? Justify each answer from the base or constructor rules.</p>
 <ol type="a">
 <li><p>A single rooted vertex.</p></li>
-<li><p>A root with exactly one leaf child.</p></li>
-<li><p>A root with two leaf children.</p></li>
-<li><p>A root with three leaf children.</p></li>
+<li><p>A root with exactly one child, which is a leaf.</p></li>
+<li><p>A root with exactly two children, both leaves.</p></li>
+<li><p>A root with exactly three children, all leaves.</p></li>
 <li><p>A finite full binary tree whose leaves have different depths.</p></li>
 </ol></li>
 <li><p><span id="ch12ex:leaf-convention" data-label="ch12ex:leaf-convention"></span> For <span class="math inline">\(\bullet\)</span>, give the root’s graph degree, number of children, leaf count and internal count. Why would treating a leaf as only a degree-one vertex give the wrong base value for <span class="math inline">\(L\)</span> on this family?</p></li>
@@ -645,7 +645,7 @@ L(\operatorname{Node}(S,R))
         return 1 + CountInternal(S) + CountInternal(R)</code></pre>
 <p>Specify its function domain and codomain, base value and constructor rule. Trace it on the tree <span class="math display">\[\operatorname{Node}(\bullet,\operatorname{Node}(\bullet,\bullet)).\]</span> Explain what the added <span class="math inline">\(1\)</span> counts.</p></li>
 <li><p><span id="ch12ex:missing-base" data-label="ch12ex:missing-base"></span> Suppose <span class="math inline">\(F:\mathcal T\to\mathbb{N}\)</span> satisfies <span class="math inline">\(F(\operatorname{Node}(S,R))=F(S)+F(R)\)</span>, but no base value is supplied. Choose two different base values and calculate <span class="math inline">\(F(B)\)</span> for <span class="math inline">\(B=\operatorname{Node}(\bullet,\bullet)\)</span>. Use the two results to explain the missing information.</p></li>
-<li><p><span id="ch12ex:bad-procedure" data-label="ch12ex:bad-procedure"></span> A proposed leaf-counting procedure returns <span class="math inline">\(1\)</span> at a leaf, but at <span class="math inline">\(\operatorname{Node}(S,R)\)</span> it returns <span class="math display">\[1+\texttt{CountLeaves(S)}+\texttt{CountLeaves(R)}.\]</span> Assume both recursive calls use this same proposed rule. Translate it into a recursive function <span class="math inline">\(W\)</span>, evaluate <span class="math inline">\(W(B)\)</span>, and compare with the actual leaf count. Explain which quantity the rule counts.</p></li>
+<li><p><span id="ch12ex:bad-procedure" data-label="ch12ex:bad-procedure"></span> A proposed leaf-counting procedure returns <span class="math inline">\(1\)</span> at a leaf, but at <span class="math inline">\(\operatorname{Node}(S,R)\)</span> it returns <span class="math display">\[1+\texttt{CountLeaves(S)}+\texttt{CountLeaves(R)}.\]</span> Assume both recursive calls use this same proposed rule. Translate the procedure into a recursive function <span class="math inline">\(W\)</span>. For <span class="math inline">\(B=\operatorname{Node}(\bullet,\bullet)\)</span>, evaluate <span class="math inline">\(W(B)\)</span> and compare it with the actual leaf count. Explain which quantity the rule counts.</p></li>
 <li><p><span id="ch12ex:termination" data-label="ch12ex:termination"></span> In the procedure from Example&nbsp;<a href="#ch12:procedure">12.15</a>, what changes when a call passes to a child subtree? Use the finiteness of the input tree to justify termination. Why would replacing the recursive call on a child by another call on the whole unchanged tree fail to provide this justification?</p></li>
 <li><p><span id="ch12ex:proof-parts" data-label="ch12ex:proof-parts"></span> For a structural-induction proof of <span class="math inline">\(L(T)=I(T)+1\)</span> on <span class="math inline">\(\mathcal T\)</span>, state:</p>
 <ol type="a">
