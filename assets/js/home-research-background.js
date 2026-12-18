@@ -6,7 +6,8 @@
     const body = document.body;
     // The shared include can run on pages with their own Quarto body classes.
     // Mathematical readers retain a static surface and create no canvas.
-    if (!body || body.classList.contains("ds-lecture-notes") ||
+    const main = document.querySelector("main");
+    if (!body || !main || body.classList.contains("ds-lecture-notes") ||
         document.querySelector(".home-research-backdrop")) return;
     const isHomepage = body.classList.contains("home-research-page");
     const canvas = document.createElement("canvas");
@@ -29,154 +30,188 @@
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const hidden = window.matchMedia("print, (forced-colors: active), (prefers-contrast: more)");
+    const portrait = main.querySelector(".profile-photo");
     const turn = Math.PI * 2;
-    let width = 0, height = 0, ratio = 1, mobile = false;
-    let nodes, links, routes;
+    let width = 0, height = 0, ratio = 1;
+    let nodes = [], pairs = [], readingAreas = [], photo, reach, spacing, fieldHeight;
     let clock = 0, frames = 0, animation = 0, resizeJob = 0;
     let lastPaint = null, dirty = true, suspended = false;
+    const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    const smooth = f => f * f * (3 - 2 * f);
 
-    // A half-twist joins each side of the strip to the opposite side after
-    // one circuit. The same curve positions the mesh and its travelling lights.
-    function band(t, v) {
-      const x = Math.cos(t), y = Math.sin(t);
-      const twist = t / 2 + 1.12 + .31 * Math.sin(clock * .085);
-      const radial = v * Math.cos(twist), depth = v * Math.sin(twist);
-      const wave = Math.sin(3 * t + .16 + .32 * Math.sin(clock * .06));
-      return {
-        x: width * (.5 + (.40 + .079 * radial) * x + .012 * wave),
-        y: height * (.529 + (.265 + .086 * radial) * y - .135 * x +
-          .061 * wave + .128 * depth)
+    // Measure text once after layout. The portrait and margins leave space
+    // for brighter communities, even where the columns stack on a phone.
+    function measureReadingAreas() {
+      const areas = [];
+      const add = (rect, fixed = false) => {
+        if (!rect || !rect.width || !rect.height) return;
+        const offset = fixed ? 0 : window.scrollY;
+        areas.push({ left: rect.left, right: rect.right, top: rect.top + offset,
+          bottom: rect.bottom + offset, fixed });
       };
+      if (isHomepage && portrait) {
+        const rect = portrait.getBoundingClientRect();
+        photo = { x: rect.left + rect.width / 2, y: rect.top + window.scrollY + rect.height / 2,
+          r: rect.width / 2 };
+        const title = document.querySelector("main h1");
+        if (title) {
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          for (const rect of range.getClientRects()) add(rect);
+        }
+        for (const block of main.querySelectorAll(".home-intro-role, .home-intro-copy, :scope > p")) {
+          add(block.getBoundingClientRect());
+        }
+      } else {
+        add(main.getBoundingClientRect());
+        add(document.querySelector("#quarto-margin-sidebar")?.getBoundingClientRect(), true);
+      }
+      readingAreas = areas;
     }
 
-    // Choose the neighbours once so the connections stay stable as the strip moves.
+    function exposure(point, scroll) {
+      const fade = clamp((width - 820) * .2, 40, 80);
+      let distance = Infinity;
+      for (const rect of readingAreas) {
+        const y = point.y + (rect.fixed ? 0 : scroll);
+        const dx = Math.max(0, rect.left - point.x, point.x - rect.right);
+        const dy = Math.max(0, rect.top - y, y - rect.bottom);
+        distance = Math.min(distance, dx * dx + dy * dy);
+      }
+      return smooth(clamp((Math.sqrt(distance) - point.r - 5) / fade, 0, 1));
+    }
+
     function makeGeometry() {
-      const count = mobile ? 45 : Math.min(100, Math.max(80, Math.round(width / 14) + 18));
-      const across = mobile ? 2 : 3;
-      const around = mobile ? 12 : Math.floor((count - 31) / across);
-      const paths = mobile ? 2 : 3, steps = mobile ? 4 : 5;
-      nodes = []; links = []; routes = [];
-      for (let i = 0; i < around; i++) {
-        const next = j => i + 1 === around ? across - 1 - j : (i + 1) * across + j;
-        for (let j = 0; j < across; j++) {
-          const index = nodes.length;
-          const t = turn * (i + .08 * Math.sin(i * 2.4)) / around;
-          const v = 2 * j / (across - 1) - 1;
-          nodes.push({ position: () => band(t, v), radius: v === 0 ? 1.75 : 2.75 });
-          if (j + 1 < across) {
-            links.push([index, index + 1]);
-            if ((i + j) % 3 !== 0) links.push([index, next(j + 1)]);
-          }
-        }
+      const stacked = window.matchMedia("(max-width: 768px)").matches;
+      fieldHeight = height;
+      let seed = 12951;
+      function random() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      spacing = clamp(Math.min(width * .185, height * .16), 63, 117);
+      reach = spacing * 1.65;
+      const scale = clamp(width / 1150, .68, 1.12);
+      nodes = [];
+      function vertex(x, y, r, colour) {
+        const radius = r * scale;
+        if (nodes.some(n => Math.hypot(n.cx - x, n.cy - y) < n.r + radius + spacing * .22)) return;
+        const amplitude = spacing * (.14 + .17 * random()) * (r >= 12 ? .65 : 1);
+        nodes.push({ cx: x, cy: y, r: radius, colour, amplitude,
+          phase: turn * random(), speed: .18 + .23 * random() });
       }
 
-      // The lights follow each path across the centre in both directions.
-      for (let i = 0; i < paths; i++) {
-        const lane = 2 * i / (paths - 1) - 1;
-        const start = Math.round(around * (.5 - lane * .105)) * across;
-        const end = (Math.round(around * (.09 * lane + 1)) % around) * across + across - 1;
-        const route = (f, points) => {
-          const a = points[start], b = points[end];
-          const bend = Math.sin(f * turn + lane * .8 + .22 * Math.sin(clock * .08));
-          return {
-            x: a.x + f * (b.x - a.x),
-            y: a.y + f * (b.y - a.y) + height * .095 * bend * Math.sin(f * Math.PI)
-          };
-        };
-        routes.push(route);
-        for (let k = 1; k <= steps; k++) {
-          const f = (k + .26 * Math.sin(i * 4 + k * 2)) / (steps + 1);
-          nodes.push({ position: points => route(f, points), radius: 1.8 });
+      // Anchor a handful of prominent vertices first, then grow clusters of
+      // different sizes and leave some gaps between them.
+      const ice = "#c4e3ee", teal = "#60c7ca", gold = "#ebca8e", blue = "#83b4d4";
+      const hubs = stacked ?
+        [[.17,.18],[.78,.25],[.55,.40],[.15,.69],[.85,.80],[.37,.94]] :
+        [[.084,.25],[.16,.48],[.055,.78],[.282,.907],[.48,.68],[.63,.87],
+          [.847,.79],[.94,.515],[.866,.20],[.67,.117],[.46,.365],[.284,.15]];
+      if (photo) {
+        const top = photo.y - photo.r;
+        if (stacked) {
+          const gap = photo.x - photo.r;
+          vertex(.42 * gap, top + 64, 17, ice);
+          vertex(width - .55 * gap, top + 133, 19, teal);
+          vertex(.64 * gap, top + 148, 10, gold);
+          vertex(width - .3 * gap, top + 42, 9, ice);
+        } else {
+          vertex(photo.x + photo.r - 33, photo.y + photo.r + 70, 13, teal);
         }
       }
-
-      // A few outlying vertices break up the regularity of the mesh.
-      const satellites = count - nodes.length;
-      for (let i = 0; i < satellites; i++) {
-        const t = turn * (i + .47) / satellites;
-        const radius = .445 + .035 * Math.sin(7 * t);
-        const next = Math.floor(around * t / turn);
-        const index = nodes.length;
-        nodes.push({
-          position: () => ({
-            x: width * (.5 + radius * Math.cos(t + .018 * Math.sin(clock * .09 + i))),
-            y: height * (.52 + .404 * Math.sin(t - .28) + .032 * Math.cos(5 * t + clock * .06))
-          }),
-          radius: 1.4 + .65 * Math.cos(4 * t)
-        });
-        links.push([index, next * across], [index, ((next + 1) % around) * across + across - 1]);
+      hubs.forEach(([x, y], i) => vertex(width * x, height * y, 11 + random() * 6,
+        [teal, ice, gold, blue, ice][i % 5]));
+      for (const hub of nodes.slice()) {
+        const n = 5 + Math.floor(random() * 6);
+        for (let i = 0; i < n; i++) {
+          const angle = (i + random()) * turn / n;
+          const distance = spacing * (.44 + .82 * random());
+          const x = hub.cx + distance * Math.cos(angle);
+          const y = hub.cy + distance * Math.sin(angle);
+          if (x < 2 || y < 0 || x > width - 2 || y > height) continue;
+          vertex(x, y, 2 + 10 * random() ** 2, random() < .46 ? hub.colour : ice);
+        }
+      }
+      const count = clamp(Math.round(width * height / (spacing * spacing) * 1.2), 38, 160);
+      for (let i = 0; nodes.length < count && i < count * 5; i++) {
+        vertex(random() * width, random() * height, 2 + random() ** 2 * 9,
+          random() < .5 ? blue : ice);
+      }
+      if (isHomepage && stacked) {
+        vertex(width - 26, 96, 12, teal);
+        vertex(width - 75, 153, 6, gold);
+        vertex(width - 14, 161, 5, ice);
+      }
+      // Only nearby vertices can meet, even at the limits of their orbits.
+      pairs = [];
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          if (Math.hypot(a.cx - b.cx, a.cy - b.cy) < reach + spacing) pairs.push([a, b]);
+        }
       }
       canvas.dataset.nodes = String(nodes.length);
-      canvas.dataset.bridgePaths = String(paths);
-      canvas.dataset.bridgeNodes = String(paths * steps);
     }
 
-    function stroke(curve, steps, colour, weight) {
-      context.beginPath();
-      for (let i = 0; i <= steps; i++) {
-        const p = curve(i / steps);
-        if (i === 0) context.moveTo(p.x, p.y);
-        else context.lineTo(p.x, p.y);
-      }
-      context.lineWidth = weight;
-      context.strokeStyle = colour;
-      context.stroke();
-    }
-
-    function dot(point, radius, colour, opacity) {
-      context.beginPath();
-      context.arc(point.x, point.y, radius * (mobile ? .78 : 1), 0, turn);
-      context.fillStyle = colour;
+    function link(a, b, opacity) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d <= a.r + b.r) return;
       context.globalAlpha = opacity;
-      context.fill();
-      context.globalAlpha = 1;
+      context.beginPath();
+      context.moveTo(a.x + dx * a.r / d, a.y + dy * a.r / d);
+      context.lineTo(b.x - dx * b.r / d, b.y - dy * b.r / d);
+      context.stroke();
     }
 
     function paint() {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
-      const points = [];
-      for (const node of nodes) points.push(node.position(points));
-      context.beginPath();
-      for (const [a, b] of links) {
-        context.moveTo(points[a].x, points[a].y);
-        context.lineTo(points[b].x, points[b].y);
+      const scroll = window.scrollY;
+      for (const p of nodes) {
+        const t = p.speed * clock + p.phase;
+        p.x = p.cx + p.amplitude * Math.cos(t);
+        p.y = p.cy + p.amplitude * Math.sin(t * .77 + p.phase);
       }
-      context.lineWidth = .8;
-      context.strokeStyle = "rgba(119,180,204,.36)";
-      context.stroke();
 
-      const strands = mobile ? [-1, 0, 1] : [-1, -.75, -.5, -.25, 0, .25, .5, .75, 1];
-      for (const v of strands) {
-        const outer = Math.abs(v) === 1;
-        stroke(f => band(turn * f, v), 144,
-          outer ? "rgba(111,191,198,.48)" : "rgba(117,180,208,.21)", outer ? 1.05 : .8);
+      // Keep adjacent discs distinct without abruptly changing their paths.
+      for (const [a, b] of pairs) {
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const gap = a.r + b.r + 4, d2 = dx * dx + dy * dy;
+        if (d2 >= gap * gap || !d2) continue;
+        const push = (gap / Math.sqrt(d2) - 1) / 2;
+        a.x += push * dx; a.y += push * dy;
+        b.x -= push * dx; b.y -= push * dy;
       }
-      routes.forEach((path, i) => {
-        const route = f => path(f, points);
-        stroke(route, 60, "rgba(113,178,198,.28)", .9);
-        for (const direction of [-1, 1]) {
-          const f = (clock * .018 + .14 + i * .32 + direction * .09) % 1;
-          dot(route(direction > 0 ? f : 1 - f), 1.8, "#e9ce97", .8 * Math.sin(f * Math.PI));
-        }
-      });
 
-      points.forEach((point, i) => {
-        if (i % 13 === 2) {
-          context.beginPath();
-          context.arc(point.x, point.y, mobile ? 4 : 6, 0, turn);
-          context.lineWidth = .8;
-          context.strokeStyle = "rgba(144,208,217,.52)";
-          context.stroke();
+      context.lineWidth = .95;
+      context.strokeStyle = "#abd6e6";
+      const hub = photo && { x: photo.x, y: photo.y - scroll, r: photo.r };
+      for (const p of nodes) {
+        p.light = exposure(p, scroll);
+        if (hub) {
+          const gap = Math.hypot(p.x - hub.x, p.y - hub.y) - hub.r - p.r;
+          p.light *= smooth(clamp((gap - 3) / 20, 0, 1));
+          if (gap < spacing) link(p, hub, p.light * .4 * smooth(1 - Math.max(0, gap) / spacing));
         }
-        dot(point, nodes[i].radius, i % 4 ? "#9fcfe0" : "#67bdb7", .72);
-      });
-      // Two circuits follow the single continuous boundary of the Möbius band.
-      const lights = mobile ? 4 : 8;
-      for (let i = 0; i < lights; i++) {
-        const t = turn * 2 * (i + .32) / lights + clock * .032;
-        dot(band(t, 1), 2.2, "#f4d491", .82);
       }
+      // Proximity links fade continuously as neighbours drift apart.
+      for (const [a, b] of pairs) {
+        const d2 = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+        if (d2 >= reach * reach) continue;
+        const fade = smooth(1 - d2 / (reach * reach));
+        link(a, b, (.078 + .37 * Math.min(a.light, b.light)) * fade);
+      }
+      for (const p of nodes) {
+        context.globalAlpha = .095 + p.light * .80;
+        context.fillStyle = p.colour;
+        context.beginPath();
+        context.arc(p.x, p.y, p.r, 0, turn);
+        context.fill();
+      }
+      context.globalAlpha = 1;
       frames += 1; canvas.dataset.frames = String(frames);
       dirty = false; body.classList.add("home-research-ready");
     }
@@ -190,9 +225,9 @@
     function tick(timestamp) {
       animation = 0;
       if (document.hidden || hidden.matches || motion.matches || suspended) { stop(); return; }
-      const interval = 1000 / (mobile ? 18 : 24);
+      const interval = 1000 / (width < 700 ? 18 : 24);
       if (lastPaint === null) lastPaint = timestamp;
-      else if (timestamp - lastPaint >= interval - .5) {
+      if (dirty || timestamp - lastPaint >= interval - .5) {
         clock += (isHomepage ? 1 : .65) * Math.min(timestamp - lastPaint, 100) / 1000;
         lastPaint = timestamp; paint();
       }
@@ -216,14 +251,20 @@
       const nextHeight = Math.max(1, Math.round(window.innerHeight || document.documentElement.clientHeight));
       const nextRatio = Math.min(window.devicePixelRatio || 1, 1.6,
         Math.sqrt(3000000 / (nextWidth * nextHeight)));
-      if (nextWidth !== width || nextHeight !== height || Math.abs(nextRatio - ratio) > .001) {
-        width = nextWidth; height = nextHeight; ratio = nextRatio; mobile = width < 700;
+      const widthChanged = nextWidth !== width;
+      const resized = widthChanged || nextHeight !== height || Math.abs(nextRatio - ratio) > .001;
+      if (resized) {
+        width = nextWidth; height = nextHeight; ratio = nextRatio;
         canvas.width = Math.max(1, Math.floor(width * ratio));
         canvas.height = Math.max(1, Math.floor(height * ratio));
         backdrop.style.setProperty("--home-research-height", height + "px");
-        makeGeometry();
-        dirty = true;
       }
+      const oldPhoto = photo;
+      measureReadingAreas();
+      // Keep the same clusters while a phone's browser controls slide away.
+      if (widthChanged || Math.abs(fieldHeight - height) > fieldHeight * .2 ||
+          photo?.y !== oldPhoto?.y || photo?.x !== oldPhoto?.x) makeGeometry();
+      dirty = true;
       reconcile();
     }
 
@@ -235,6 +276,12 @@
     window.addEventListener("resize", scheduleMeasure, { passive: true });
     window.addEventListener("orientationchange", scheduleMeasure, { passive: true });
     document.addEventListener("visibilitychange", reconcile);
+    window.addEventListener("scroll", () => {
+      if (isHomepage) {
+        dirty = true;
+        if (motion.matches) reconcile();
+      }
+    }, { passive: true });
     window.addEventListener("pagehide", () => { suspended = true; stop(); });
     window.addEventListener("pageshow", () => { suspended = false; scheduleMeasure(); });
     for (const query of [motion, hidden]) {
@@ -244,7 +291,11 @@
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", scheduleMeasure, { passive: true });
     }
-    if (window.ResizeObserver) new ResizeObserver(scheduleMeasure).observe(document.documentElement);
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(scheduleMeasure);
+      observer.observe(document.documentElement);
+      observer.observe(main);
+    }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleMeasure);
   }
 
