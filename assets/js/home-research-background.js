@@ -11,7 +11,7 @@
     const isHomepage = body.classList.contains("home-research-page");
     const canvas = document.createElement("canvas");
     let context;
-    try { context = canvas.getContext("2d", { alpha: false }); } catch (_) { return; }
+    try { context = canvas.getContext("2d"); } catch (_) { return; }
     if (!context) return;
     body.classList.add("research-background-page");
     const backdrop = document.createElement("div");
@@ -27,268 +27,156 @@
     backdrop.appendChild(canvas);
     body.insertBefore(backdrop, body.firstChild);
 
-    const motion = window.matchMedia ?
-      window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hidden = window.matchMedia("print, (forced-colors: active), (prefers-contrast: more)");
+    const turn = Math.PI * 2;
     let width = 0, height = 0, ratio = 1, mobile = false;
-    let nodes = [], faces = [], meshEdges = [], neuralEdges = [], bridgeEdges = [];
-    let glow, clock = 0, frames = 0, animation = 0, resizeJob = 0;
+    let nodes, links, routes;
+    let clock = 0, frames = 0, animation = 0, resizeJob = 0;
     let lastPaint = null, dirty = true, suspended = false;
 
-    // Geometry follows the viewport, independently of the text column.
-    function fieldX(fraction) {
-      return width * (.06 + .88 * fraction);
-    }
-
-    function bridgeX(fraction) {
-      return width * (.08 + .84 * fraction);
-    }
-
-    // A seeded cloud keeps the composition stable when its canvas is resized.
-    function makeGeometry() {
-      let seed = 17029;
-      const random = () => {
-        seed = (1664525 * seed + 1013904223) >>> 0;
-        return seed / 4294967296;
+    // A half-twist joins each side of the strip to the opposite side after
+    // one circuit. The same curve positions the mesh and its travelling lights.
+    function band(t, v) {
+      const x = Math.cos(t), y = Math.sin(t);
+      const twist = t / 2 + 1.12 + .31 * Math.sin(clock * .085);
+      const radial = v * Math.cos(twist), depth = v * Math.sin(twist);
+      const wave = Math.sin(3 * t + .16 + .32 * Math.sin(clock * .06));
+      return {
+        x: width * (.5 + (.40 + .079 * radial) * x + .012 * wave),
+        y: height * (.529 + (.265 + .086 * radial) * y - .135 * x +
+          .061 * wave + .128 * depth)
       };
-      const normal = () => Math.sqrt(-2 * Math.log(Math.max(.00001, random()))) *
-        Math.cos(2 * Math.PI * random());
-      const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
-      const count = mobile ? 45 : Math.min(100, Math.max(80, Math.round(width / 14) + 18));
-      const around = mobile ? 8 : 10, across = mobile ? 2 : 3;
-      nodes = []; faces = []; meshEdges = []; neuralEdges = []; bridgeEdges = [];
-      for (let i = 0; i < around; i++) {
-        for (let j = 0; j < across; j++) {
-          nodes.push({ kind: "mesh", u: i * 2 * Math.PI / around,
-            v: -.27 + .54 * j / (across - 1), radius: 1.1, phase: random() * 6.28 });
-        }
-      }
-      const edgeKeys = new Set();
-      function meshEdge(a, b) {
-        const key = Math.min(a, b) + ":" + Math.max(a, b);
-        if (!edgeKeys.has(key)) { edgeKeys.add(key); meshEdges.push([a, b]); }
-      }
-      for (let i = 0; i < around; i++) {
-        // Reversing the transverse index at the seam gives one half-twist.
-        const next = j => i + 1 === around ? across - 1 - j : (i + 1) * across + j;
-        for (let j = 0; j < across - 1; j++) {
-          const a = i * across + j, b = a + 1, c = next(j), d = next(j + 1);
-          faces.push([a, b, c], [b, d, c]);
-          [[a, b], [a, c], [b, c], [b, d], [c, d]].forEach(e => meshEdge(...e));
-        }
-      }
+    }
 
-      const perLayer = mobile ? 3 : 6, layerStart = nodes.length;
-      for (let layer = 0; layer < 3; layer++) {
-        for (let j = 0; j < perLayer; j++) {
-          nodes.push({ kind: "neural", x: .12 + .38 * layer,
-            y: .12 + .76 * j / (perLayer - 1), radius: 1.6,
-            phase: random() * 6.28, weight: random() });
-        }
-      }
-      for (let layer = 0; layer < 2; layer++) {
-        for (let j = 0; j < perLayer; j++) {
-          for (const step of [0, 1]) {
-            neuralEdges.push({ a: layerStart + layer * perLayer + j,
-              b: layerStart + (layer + 1) * perLayer + (j + step) % perLayer,
-              weight: .35 + .65 * random(), phase: random() });
+    // Choose the neighbours once so the connections stay stable as the strip moves.
+    function makeGeometry() {
+      const count = mobile ? 45 : Math.min(100, Math.max(80, Math.round(width / 14) + 18));
+      const across = mobile ? 2 : 3;
+      const around = mobile ? 12 : Math.floor((count - 31) / across);
+      const paths = mobile ? 2 : 3, steps = mobile ? 4 : 5;
+      nodes = []; links = []; routes = [];
+      for (let i = 0; i < around; i++) {
+        const next = j => i + 1 === around ? across - 1 - j : (i + 1) * across + j;
+        for (let j = 0; j < across; j++) {
+          const index = nodes.length;
+          const t = turn * (i + .08 * Math.sin(i * 2.4)) / around;
+          const v = 2 * j / (across - 1) - 1;
+          nodes.push({ position: () => band(t, v), radius: v === 0 ? 1.75 : 2.75 });
+          if (j + 1 < across) {
+            links.push([index, index + 1]);
+            if ((i + j) % 3 !== 0) links.push([index, next(j + 1)]);
           }
         }
       }
-      const bridgePaths = mobile ? 2 : 3, bridgePoints = mobile ? 4 : 5;
-      const cloudCount = Math.min(mobile ? 10 : 24,
-        count - nodes.length - bridgePaths * bridgePoints);
-      const gcd = (a, b) => b ? gcd(b, a % b) : a;
-      let stride = Math.max(1, Math.floor(cloudCount * .618));
-      while (gcd(stride, cloudCount) !== 1) stride++;
-      for (let i = 0, n = cloudCount; i < n; i++) {
-        const jitter = clamp(.5 + normal() * .22, .08, .92);
-        const fraction = ((i * stride) % n + jitter) / n;
-        const x = fieldX(fraction) / width;
-        const y = clamp(.08 + .84 * (i + .5) / n + normal() * .025, .07, .93);
-        nodes.push({ kind: "cloud", x, y, phase: random() * 6.28,
-          radius: .9 + random(), class: y > .51 + .10 * Math.sin((x - .3) * 9) });
-      }
-      // Several sparse paths carry movement through different reading heights.
-      for (let path = 0; path < bridgePaths; path++) {
-        const leftAnchor = Math.floor(path * around / bridgePaths) * across;
-        for (let i = 0; i < bridgePoints; i++) {
-          const fraction = (i + 1) / (bridgePoints + 1);
-          const x = bridgeX(fraction);
-          const wave = Math.sin(fraction * Math.PI * 2);
-          const y = mobile ? (path ? .80 - .55 * fraction - .045 * wave :
-            .20 + .55 * fraction + .045 * wave) :
-            (path === 0 ? .10 + .34 * fraction + .045 * wave :
-              path === 1 ? .45 + .10 * fraction - .09 * wave :
-                .90 - .34 * fraction + .045 * wave);
-          nodes.push({ kind: "bridge", x: x / width, y,
-            phase: random() * 6.28, radius: .8 + random() * .8 });
-          bridgeEdges.push([i ? nodes.length - 2 : leftAnchor, nodes.length - 1]);
+
+      // The lights follow each path across the centre in both directions.
+      for (let i = 0; i < paths; i++) {
+        const lane = 2 * i / (paths - 1) - 1;
+        const start = Math.round(around * (.5 - lane * .105)) * across;
+        const end = (Math.round(around * (.09 * lane + 1)) % around) * across + across - 1;
+        const route = (f, points) => {
+          const a = points[start], b = points[end];
+          const bend = Math.sin(f * turn + lane * .8 + .22 * Math.sin(clock * .08));
+          return {
+            x: a.x + f * (b.x - a.x),
+            y: a.y + f * (b.y - a.y) + height * .095 * bend * Math.sin(f * Math.PI)
+          };
+        };
+        routes.push(route);
+        for (let k = 1; k <= steps; k++) {
+          const f = (k + .26 * Math.sin(i * 4 + k * 2)) / (steps + 1);
+          nodes.push({ position: points => route(f, points), radius: 1.8 });
         }
-        bridgeEdges.push([nodes.length - 1,
-          layerStart + Math.round(path * (perLayer - 1) / (bridgePaths - 1))]);
       }
-      const fieldCount = count - nodes.length;
-      for (let i = 0; i < fieldCount; i++) {
-        const fraction = (i + .08 + .84 * random()) / fieldCount;
-        const x = fieldX(fraction) / width;
-        nodes.push({ kind: "field", x, y: .08 + .84 * random(),
-          phase: random() * 6.28, radius: .8 + random() * .8 });
+
+      // A few outlying vertices break up the regularity of the mesh.
+      const satellites = count - nodes.length;
+      for (let i = 0; i < satellites; i++) {
+        const t = turn * (i + .47) / satellites;
+        const radius = .445 + .035 * Math.sin(7 * t);
+        const next = Math.floor(around * t / turn);
+        const index = nodes.length;
+        nodes.push({
+          position: () => ({
+            x: width * (.5 + radius * Math.cos(t + .018 * Math.sin(clock * .09 + i))),
+            y: height * (.52 + .404 * Math.sin(t - .28) + .032 * Math.cos(5 * t + clock * .06))
+          }),
+          radius: 1.4 + .65 * Math.cos(4 * t)
+        });
+        links.push([index, next * across], [index, ((next + 1) % around) * across + across - 1]);
       }
       canvas.dataset.nodes = String(nodes.length);
-      canvas.dataset.bridges = String(bridgePaths);
-      canvas.dataset.bridgePaths = String(bridgePaths);
-      canvas.dataset.bridgeNodes = String(bridgePaths * bridgePoints);
-      canvas.dataset.bridgePulsePairs = String(bridgeEdges.length);
+      canvas.dataset.bridgePaths = String(paths);
+      canvas.dataset.bridgeNodes = String(paths * steps);
     }
 
-    function positions() {
-      const drift = .075 * Math.sin(clock * .085);
-      const angle = .35 + clock * .032;
-      const tilt = .90 + .12 * Math.sin(clock * .07);
-      const scaleX = Math.min(width * .34, height * .30);
-      const scaleY = Math.min(height * .34, Math.max(width * .72, height * .20));
-      return nodes.map(node => {
-        if (node.kind === "mesh") {
-          const ring = 1 + node.v * Math.cos(node.u / 2);
-          const x = ring * Math.cos(node.u), y = ring * Math.sin(node.u);
-          const z = node.v * Math.sin(node.u / 2);
-          const rx = x * Math.cos(angle) + z * Math.sin(angle);
-          const rz = -x * Math.sin(angle) + z * Math.cos(angle);
-          const ry = y * Math.cos(tilt) - rz * Math.sin(tilt);
-          const depth = y * Math.sin(tilt) + rz * Math.cos(tilt);
-          const perspective = 2.9 / (2.9 - depth * .30);
-          return { x: width * .48 + rx * scaleX * perspective,
-            y: height * (.43 + drift) + ry * scaleY * .69 * perspective, depth };
-        }
-        const movement = width * .011;
-        return { x: Math.max(3, Math.min(width - 3,
-          width * node.x + movement * Math.sin(clock * .15 + node.phase))),
-          y: height * (node.y + drift + .013 * Math.sin(clock * .18 + node.phase)),
-          depth: 0 };
-      });
-    }
-
-    function line(a, b, colour, thickness = 1.5) {
-      context.beginPath(); context.moveTo(a.x, a.y); context.lineTo(b.x, b.y);
-      context.strokeStyle = colour; context.lineWidth = thickness; context.stroke();
-    }
-
-    function pulse(a, b, phase) {
-      const opacity = Math.sin(phase * Math.PI) * .72;
+    function stroke(curve, steps, colour, weight) {
       context.beginPath();
-      context.arc(a.x + (b.x - a.x) * phase,
-        a.y + (b.y - a.y) * phase, 2.5, 0, Math.PI * 2);
-      context.fillStyle = "rgba(215,191,135," + opacity + ")";
+      for (let i = 0; i <= steps; i++) {
+        const p = curve(i / steps);
+        if (i === 0) context.moveTo(p.x, p.y);
+        else context.lineTo(p.x, p.y);
+      }
+      context.lineWidth = weight;
+      context.strokeStyle = colour;
+      context.stroke();
+    }
+
+    function dot(point, radius, colour, opacity) {
+      context.beginPath();
+      context.arc(point.x, point.y, radius * (mobile ? .78 : 1), 0, turn);
+      context.fillStyle = colour;
+      context.globalAlpha = opacity;
       context.fill();
+      context.globalAlpha = 1;
     }
 
     function paint() {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.fillStyle = "#111b26"; context.fillRect(0, 0, width, height);
-      context.fillStyle = glow; context.fillRect(0, 0, width, height);
-      const points = positions();
-      const flow = height * .075 * Math.sin(clock * .085);
-      let left = 0, centre = 0, right = 0, visible = 0;
-      const leftBoundary = width / 3;
-      const rightBoundary = width * 2 / 3;
-      for (const point of points) {
-        if (point.x < leftBoundary) left++;
-        else if (point.x > rightBoundary) right++;
-        else centre++;
-        if (point.x >= 0 && point.x <= width && point.y >= 0 && point.y <= height) visible++;
-      }
-      canvas.dataset.nodeLeft = String(left);
-      canvas.dataset.nodeCentre = String(centre);
-      canvas.dataset.nodeRight = String(right);
-      canvas.dataset.nodeVisible = String(visible);
-
-      // Density contours and a curved classification boundary share the same field.
-      const contours = [[width * .32, height * .68, width * .66],
-        [width * .68, height * .32, width * .66]];
-      for (const [x, y, span] of contours) {
-        context.save();
-        context.translate(x, y + flow);
-        context.rotate(-.27 + .03 * Math.sin(clock * .10));
-        context.strokeStyle = "rgba(116,188,199,.12)"; context.lineWidth = 1.5;
-        for (const extent of [.65, 1, 1.4]) {
-          context.beginPath(); context.ellipse(0, 0, Math.max(16, span * .28) * extent,
-            height * .14 * extent, 0, 0, Math.PI * 2); context.stroke();
-        }
-        context.restore();
-      }
+      context.clearRect(0, 0, width, height);
+      const points = [];
+      for (const node of nodes) points.push(node.position(points));
       context.beginPath();
-      for (let i = 0; i <= 28; i++) {
-        const fraction = i / 28;
-        const x = bridgeX(fraction);
-        const y = height * (.25 + .48 * fraction + .06 * Math.sin(fraction * Math.PI * 2)) + flow;
-        if (i) context.lineTo(x, y); else context.moveTo(x, y);
+      for (const [a, b] of links) {
+        context.moveTo(points[a].x, points[a].y);
+        context.lineTo(points[b].x, points[b].y);
       }
-      context.strokeStyle = "rgba(113,185,174,.13)"; context.lineWidth = 1.5; context.stroke();
+      context.lineWidth = .8;
+      context.strokeStyle = "rgba(119,180,204,.36)";
+      context.stroke();
 
-      for (const face of faces) {
-        context.beginPath();
-        face.forEach((index, i) => {
-          const point = points[index];
-          if (i) context.lineTo(point.x, point.y); else context.moveTo(point.x, point.y);
-        });
-        context.closePath(); context.fillStyle = "rgba(77,169,176,.019)"; context.fill();
+      const strands = mobile ? [-1, 0, 1] : [-1, -.75, -.5, -.25, 0, .25, .5, .75, 1];
+      for (const v of strands) {
+        const outer = Math.abs(v) === 1;
+        stroke(f => band(turn * f, v), 144,
+          outer ? "rgba(111,191,198,.48)" : "rgba(117,180,208,.21)", outer ? 1.05 : .8);
       }
-      for (const [a, b] of meshEdges) line(points[a], points[b], "rgba(123,203,209,.19)");
-      for (const [a, b] of bridgeEdges) line(points[a], points[b], "rgba(135,196,213,.12)");
+      routes.forEach((path, i) => {
+        const route = f => path(f, points);
+        stroke(route, 60, "rgba(113,178,198,.28)", .9);
+        for (const direction of [-1, 1]) {
+          const f = (clock * .018 + .14 + i * .32 + direction * .09) % 1;
+          dot(route(direction > 0 ? f : 1 - f), 1.8, "#e9ce97", .8 * Math.sin(f * Math.PI));
+        }
+      });
 
-      // Two nearest neighbours per point keep the common graph sparse and bounded.
-      const radius = Math.min(155, Math.max(92, width * .13));
-      const used = new Set();
-      for (let i = 0; i < points.length; i++) {
-        const nearest = [];
-        for (let j = 0; j < points.length; j++) {
-          if (i === j || (nodes[i].kind === "mesh" && nodes[j].kind === "mesh")) continue;
-          const dx = points[i].x - points[j].x, dy = points[i].y - points[j].y;
-          const distance = dx * dx + dy * dy;
-          if (distance >= radius * radius) continue;
-          if (!nearest[0] || distance < nearest[0].distance) {
-            nearest[1] = nearest[0]; nearest[0] = { index: j, distance };
-          } else if (!nearest[1] || distance < nearest[1].distance) {
-            nearest[1] = { index: j, distance };
-          }
+      points.forEach((point, i) => {
+        if (i % 13 === 2) {
+          context.beginPath();
+          context.arc(point.x, point.y, mobile ? 4 : 6, 0, turn);
+          context.lineWidth = .8;
+          context.strokeStyle = "rgba(144,208,217,.52)";
+          context.stroke();
         }
-        for (const neighbour of nearest.filter(Boolean)) {
-          const j = neighbour.index, key = Math.min(i, j) + ":" + Math.max(i, j);
-          if (used.has(key)) continue;
-          used.add(key);
-          const alpha = .06 + .16 * (1 - Math.sqrt(neighbour.distance) / radius);
-          line(points[i], points[j], "rgba(135,196,213," + alpha + ")");
-        }
+        dot(point, nodes[i].radius, i % 4 ? "#9fcfe0" : "#67bdb7", .72);
+      });
+      // Two circuits follow the single continuous boundary of the Möbius band.
+      const lights = mobile ? 4 : 8;
+      for (let i = 0; i < lights; i++) {
+        const t = turn * 2 * (i + .32) / lights + clock * .032;
+        dot(band(t, 1), 2.2, "#f4d491", .82);
       }
-      neuralEdges.forEach((edge, index) => {
-        const a = points[edge.a], b = points[edge.b];
-        line(a, b, "rgba(105,195,190," + (.08 + edge.weight * .12) + ")", 1.2 + edge.weight * .9);
-        if (index % 2 !== 0) return;
-        const phase = (clock * .17 + edge.phase) % 1;
-        pulse(a, b, phase);
-        pulse(b, a, (phase + .5) % 1);
-      });
-      // Matching counterflows on the mesh add vertical and diagonal movement.
-      const meshPulseCount = mobile ? 6 : 12;
-      for (let i = 0; i < meshPulseCount; i++) {
-        const [from, to] = meshEdges[Math.floor(i * meshEdges.length / meshPulseCount)];
-        const phase = (clock * .17 + i * .61803398875) % 1;
-        pulse(points[from], points[to], phase);
-        pulse(points[to], points[from], (phase + .5) % 1);
-      }
-      // Half-cycle counterflows keep a moving light on every connecting edge.
-      bridgeEdges.forEach(([from, to], index) => {
-        const phase = (clock * .17 + index * .38196601125) % 1;
-        pulse(points[from], points[to], phase);
-        pulse(points[to], points[from], (phase + .5) % 1);
-      });
-      points.forEach((point, index) => {
-        const node = nodes[index];
-        context.beginPath(); context.arc(point.x, point.y, node.radius * 3.5, 0, Math.PI * 2);
-        context.fillStyle = node.kind === "cloud" && node.class ?
-          "rgba(95,185,167,.64)" : "rgba(170,218,230,.60)";
-        context.fill();
-      });
       frames += 1; canvas.dataset.frames = String(frames);
       dirty = false; body.classList.add("home-research-ready");
     }
@@ -301,11 +189,11 @@
 
     function tick(timestamp) {
       animation = 0;
-      if (document.hidden || motion.matches || suspended) { stop(); return; }
+      if (document.hidden || hidden.matches || motion.matches || suspended) { stop(); return; }
       const interval = 1000 / (mobile ? 18 : 24);
       if (lastPaint === null) lastPaint = timestamp;
       else if (timestamp - lastPaint >= interval - .5) {
-        clock += 2 * Math.min(timestamp - lastPaint, 80) / 1000;
+        clock += (isHomepage ? 1 : .65) * Math.min(timestamp - lastPaint, 100) / 1000;
         lastPaint = timestamp; paint();
       }
       animation = window.requestAnimationFrame(tick);
@@ -313,7 +201,7 @@
 
     function reconcile() {
       canvas.dataset.mode = motion.matches ? "reduced" : "animated";
-      if (document.hidden || suspended) { stop(); return; }
+      if (document.hidden || hidden.matches || suspended) { stop(); return; }
       if (dirty) paint();
       if (motion.matches) { stop(); return; }
       if (!animation) {
@@ -332,13 +220,8 @@
         width = nextWidth; height = nextHeight; ratio = nextRatio; mobile = width < 700;
         canvas.width = Math.max(1, Math.floor(width * ratio));
         canvas.height = Math.max(1, Math.floor(height * ratio));
-        document.documentElement.style.setProperty("--home-research-height", height + "px");
-        body.style.setProperty("--home-research-height", height + "px");
+        backdrop.style.setProperty("--home-research-height", height + "px");
         makeGeometry();
-        glow = context.createRadialGradient(width * .50, height * .42, 0,
-          width * .50, height * .42, Math.max(width, height) * .70);
-        glow.addColorStop(0, "rgba(23,66,81,.66)");
-        glow.addColorStop(1, "rgba(17,27,38,0)");
         dirty = true;
       }
       reconcile();
@@ -354,8 +237,10 @@
     document.addEventListener("visibilitychange", reconcile);
     window.addEventListener("pagehide", () => { suspended = true; stop(); });
     window.addEventListener("pageshow", () => { suspended = false; scheduleMeasure(); });
-    if (motion.addEventListener) motion.addEventListener("change", reconcile);
-    else if (motion.addListener) motion.addListener(reconcile);
+    for (const query of [motion, hidden]) {
+      if (query.addEventListener) query.addEventListener("change", reconcile);
+      else query.addListener(reconcile);
+    }
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", scheduleMeasure, { passive: true });
     }
