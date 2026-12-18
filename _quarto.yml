@@ -27,6 +27,9 @@ project:
     - teaching/bulsu/living-it-era/index.html
     - "teaching/bulsu/discrete-math/lecture-notes/*.pdf"
     - teaching/bulsu/discrete-math/problem-sheets/problem_sheet_01.pdf
+    - teaching/bulsu/discrete-math/solutions/chapter_01_solutions.pdf
+    - teaching/bulsu/discrete-math/solutions/chapter_02_solutions.pdf
+    - teaching/bulsu/discrete-math/solutions/chapter_03_solutions.pdf
     - "teaching/bulsu/discrete-math/images/*.webp"
     - "teaching/bulsu/discrete-math/images/thumbnails/*.webp"
     - "teaching/bulsu/math-modern-world/lecture-notes/*.pdf"

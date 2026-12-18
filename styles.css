@@ -472,7 +472,7 @@ img.profile-photo {
   line-height: 1.5;
 }
 
-.discrete-course-page :is(.discrete-chapter-pdf, .discrete-chapter-html) {
+.discrete-course-page :is(.discrete-chapter-pdf, .discrete-chapter-html, .discrete-chapter-solutions) {
   font-size: 0.92rem;
 }
 
